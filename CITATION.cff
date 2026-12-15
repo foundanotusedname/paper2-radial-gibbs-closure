@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite this preprint and its reproducibility package when using this work."
+type: software
+repository-code: https://github.com/foundanotusedname/paper2-radial-gibbs-closure
+title: "Weak Closure of Radial Pair-Potential Gibbs States and Obstructions to Exact Realizability at Strictly Positive Spectrum"
+version: "1.0.0"
+date-released: "2026-12-16"
+authors:
+  - family-names: foundanotusedname
+license: MIT
+keywords:
+  - Gibbs point processes
+  - inverse statistical mechanics
+  - distance geometry
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "Weak Closure of Radial Pair-Potential Gibbs States and Obstructions to Exact Realizability at Strictly Positive Spectrum"
+  authors:
+    - family-names: foundanotusedname
+  year: 2026
+  version: "1.0.0"
+  license: CC-BY-4.0
+  notes: "Preprint, version 1.0.0."

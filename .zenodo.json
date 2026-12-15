@@ -1,0 +1,13 @@
+{
+  "title": "Weak Closure of Radial Pair-Potential Gibbs States and Obstructions to Exact Realizability at Strictly Positive Spectrum",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "foundanotusedname"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "description": "<p>We prove weak approximation of orthogonally averaged stationary point processes by translation-ergodic Gibbs states of smooth radial pair potentials at exact intensity, with convergence of second factorial moments. Smooth correlations with strictly positive spectrum can nevertheless exclude every ordinary grand canonical and fixed-count pair Boltzmann realization with integrable negative part.</p><p><strong>AI-assisted research disclosure.</strong> Under the author's direction, large language model agents were used extensively for mathematical exploration, proof drafting, literature auditing, and generation of Lean 4 and Python verification code. Lean 4.19.0 checks the finite algebraic and combinatorial certificates identified in the verification table. Most of the proofs, including all analytic and infinite-volume arguments, remain pen-and-paper proofs. The author welcomes independent expert scrutiny and feedback.</p><p>The paper is licensed under CC BY 4.0. The accompanying code is distributed under the MIT License.</p>"
+}
