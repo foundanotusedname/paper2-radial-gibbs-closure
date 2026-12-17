@@ -1,6 +1,10 @@
 # Weak Closure of Radial Pair-Potential Gibbs States and Obstructions to Exact Realizability at Strictly Positive Spectrum
 
-**Preprint revision · December 2026**
+**Preprint archive · v2.0.0**
+
+The shared Two-Point Realizability repository hosts the maintained manuscript and Lean project. This repository archives individual releases for the paper's Zenodo record.
+
+[Maintained paper](https://github.com/foundanotusedname/two-point-realizability/tree/main/papers/radial-gibbs-closure) · [Versioned source](https://github.com/foundanotusedname/two-point-realizability/tree/v2.0.0/papers/radial-gibbs-closure) · [Zenodo versions](https://doi.org/10.5281/zenodo.25257392)
 
 [Read the PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Bibliography](paper/refs.bib) · [Formal proofs](formalization/README.md)
 
@@ -49,10 +53,10 @@ pdflatex -halt-on-error main.tex
 pdflatex -halt-on-error main.tex
 ```
 
-## Citation and licenses
+## Citation and license
 
-The citation file and tag below identify the prior v1.0.0 release. Cite the repository and the revision commit when referring to this draft.
+> foundanotusedname (2026). *Weak Closure of Radial Pair-Potential Gibbs States and Obstructions to Exact Realizability at Strictly Positive Spectrum*. Preprint, version 2.0.0.
 
-> foundanotusedname (2026). *Weak Closure of Radial Pair-Potential Gibbs States and Obstructions to Exact Realizability at Strictly Positive Spectrum*. Preprint and reproducibility package, [v1.0.0](https://github.com/foundanotusedname/paper2-radial-gibbs-closure/releases/tag/v1.0.0). [GitHub repository](https://github.com/foundanotusedname/paper2-radial-gibbs-closure).
+[Tagged paper archive](https://github.com/foundanotusedname/paper2-radial-gibbs-closure/releases/tag/v2.0.0) · [Zenodo versions](https://doi.org/10.5281/zenodo.25257392) · [Citation metadata](CITATION.cff)
 
-The manuscript and PDF are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code is available under the [MIT License](LICENSE).
+The manuscript uses CC BY 4.0, and the code uses MIT. [License](LICENSE)
