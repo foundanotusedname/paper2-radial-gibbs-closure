@@ -4,7 +4,7 @@
 
 The shared Two-Point Realizability repository hosts the maintained manuscript and Lean project. This repository archives individual releases for the paper's Zenodo record.
 
-[Maintained paper](https://github.com/foundanotusedname/two-point-realizability/tree/main/papers/radial-gibbs-closure) · [Versioned source](https://github.com/foundanotusedname/two-point-realizability/tree/v2.0.0/papers/radial-gibbs-closure) · [Zenodo versions](https://doi.org/10.5281/zenodo.25257392)
+[Maintained paper](https://github.com/foundanotusedname/two-point-realizability/tree/main/papers/radial-gibbs-closure) · [Versioned source](https://github.com/foundanotusedname/two-point-realizability/tree/v2.0.0/papers/radial-gibbs-closure) · [v2.0.0 DOI](https://doi.org/10.5281/zenodo.25334366) · [Zenodo versions](https://doi.org/10.5281/zenodo.25257392)
 
 [Read the PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Bibliography](paper/refs.bib) · [Formal proofs](formalization/README.md)
 
