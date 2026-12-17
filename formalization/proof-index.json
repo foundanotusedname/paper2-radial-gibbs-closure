@@ -1,0 +1,3053 @@
+{
+  "lean": "4.19.0",
+  "mathlib": "v4.19.0",
+  "mathlibRevision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "baseManuscript": {
+    "tag": "v1.0.0",
+    "commit": "37a38bb0201a35e316b1be243fac766ff84f65b0",
+    "pathInOriginalReleaseIndex": "../releases/paper2-radial-gibbs-closure/paper/main.tex",
+    "sha256": "b1a2cebbcae7dc054685998a967009dfa56c5296e5e1a0c830fd421397c75aac"
+  },
+  "sourceAudit": {
+    "snapshot": "selection_densityend17_0_build",
+    "command": "lake build Pilot.Full",
+    "completedAt": "2026-12-17T21:59:05+08:00",
+    "exitCode": 0,
+    "warnings": 0,
+    "fullEntryPointSha256": "10132ad05caff9e8b234b2970cf86da0b646610d1931451dfd7ac4eb481d418b",
+    "buildRecordSha256": "141557aa0babcc7c78ee29143946285e39771db1278905eda7085f809ce60a2c",
+    "releaseIndexSha256": "eac3c0140f03d317565bf88a140424f92371be2193c02f344f317d522888ad3a",
+    "auditReportSha256": "081dd5f5bd5360aa23b6671e8192bf890a3d58b38fa99403289b95272fe12ba4",
+    "kernelAuditSha256": "be0093b6d76311333dea0a3d80b25ed97ff378fb6005cc53237323ef67cc54ef",
+    "combinedProofModules": 1223,
+    "combinedRecursiveTheoremCount": 8968,
+    "combinedRecursiveAxioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "claims": {
+    "2/th:closure": {
+      "paper": "2",
+      "line": 140,
+      "kind": "theorem",
+      "text": "\\begin{theorem}[Weak closure at exact intensity]\\label{th:closure}\nLet $d\\ge2$. Let $P$ be a stationary simple point process with intensity\n$0<\\rho<\\infty$ and $\\E_P N_B^2<\\infty$ for every bounded $B$.\nWith normalized Haar measure on $O(d)$ set\n$\\bar P=\\int_{O(d)} Q_*P\\dd Q$.\nThere are translation-ergodic stationary infinite-volume grand\ncanonical DLR states $P_n$, each of intensity exactly $\\rho$, with\nfinite positive activities and bounded nonnegative pair potentials\n$v_n(x)=u_n(|x|)\\in C_c^\\infty(\\R^d)$, such that\n\\[\n P_n\\Rightarrow\\bar P,\\qquad\n \\alpha^{(2)}_{P_n}\\xrightarrow{\\rm vague}\\alpha^{(2)}_{\\bar P}.\n\\]\n\\end{theorem}",
+      "proofs": [
+        {
+          "name": "Paper2.Period.radial_gibbs_weak_closure",
+          "file": "Pilot/Paper2Full/PeriodBorelClosure.lean",
+          "line": 16,
+          "printLine": 77,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "b57239fea748946d895880e49ae96a31c99331e3b5c448593edb93e7da5adeab"
+        }
+      ]
+    },
+    "2/th:geometry": {
+      "paper": "2",
+      "line": 177,
+      "kind": "theorem",
+      "text": "\\begin{theorem}[Containment from allowed distances]\\label{th:geometry}\nFor a template as in \\eqref{eq:template}, let $X\\subset\\R^d$ have\n$\\limsup_{R\\to\\infty}\\#(X\\cap B_R(0))/|B_R(0)|>0$. If\n$|x-y|\\in D$ for every distinct $x,y\\in X$, then\n$X\\subset QA+b$ for some $Q\\in O(d)$ and $b\\in\\R^d$.\nNo multiplicities, labels or periodicity of $X$ are prescribed.\n\\end{theorem}",
+      "proofs": [
+        {
+          "name": "Paper2.containment_release",
+          "file": "Pilot/Paper2Full/RadialUpperDensity.lean",
+          "line": 56,
+          "printLine": 65,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "4c48339e7a4da5b1ceb77373ddc5c3867b691b69a3ba4f6fb24da5e6cb05a876"
+        },
+        {
+          "name": "Paper2.abundant_of_ball_limsup",
+          "file": "Pilot/Paper2Full/RadialUpperDensity.lean",
+          "line": 21,
+          "printLine": 64,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "4c48339e7a4da5b1ceb77373ddc5c3867b691b69a3ba4f6fb24da5e6cb05a876"
+        },
+        {
+          "name": "Paper2.containment_from_distances",
+          "file": "Pilot/Paper2Full/Geometry.lean",
+          "line": 436,
+          "printLine": 495,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "0a8e2df1b9f02d46576b670c69c25514910c521233d546421d1f03e2d7305959"
+        }
+      ]
+    },
+    "2/th:exact": {
+      "paper": "2",
+      "line": 185,
+      "kind": "theorem",
+      "text": "\\begin{theorem}[Exact obstruction at positive spectrum]\\label{th:exact}\nLet $d\\ge1$, $\\rho,\\alpha>0$, and let $k\\in C_c^\\infty(\\R^d)$ be a\nradial probability density. Set $\\widetilde k(x)=k(-x)$ and\n$w=k*\\widetilde k$. Then\n\\begin{equation}\\label{eq:target}\n  g_2=1+\\alpha w,\\qquad S(t)=1+\\rho\\alpha|\\widehat k(t)|^2\\ge1\n\\end{equation}\nhas a stationary simple isotropic realization of intensity $\\rho$\nwith finite dependence, hence mixing of all orders, and no hard core.\nThe following statements hold.\n\\begin{enumerate}\n\\item No stationary realization of these moments satisfies either\nspecification above. No stability or ergodicity hypothesis is needed.\n\\item In the real even space $L^1\\cap L^\\infty$ with sum norm, in\ncoordinates $h=g_2-1$, the target is interior to the realizable set at\nfixed $\\rho$ whenever\n$0<\\alpha<\\min\\{1/(4\\|w\\|_\\infty),1/(2e\\rho)\\}$.\n\\item Among all stationary realizations the infimum of specific\nrelative entropy with respect to Poisson of intensity $\\rho$ is zero.\nNo realization attains it.\n\\item Let stationary grand canonical DLR states of intensity $\\rho$\nhave pair correlations $g_n$ with $\\|g_n-g_2\\|_\\infty\\to0$ in\nessential supremum norm. If their laws converge weakly to a process\nwith the prescribed factorial moments, then $\\|v_n\\|_1\\to\\infty$.\n\\end{enumerate}\n\\end{theorem}",
+      "proofs": [
+        {
+          "name": "Paper2.exact_obstruction_release",
+          "file": "Pilot/Paper2Full/RadialAngular.lean",
+          "line": 35,
+          "printLine": 88,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "5d097a8b44a0b28a81ba36f3c47c043bf1645e079417f56752e80862e076425d"
+        },
+        {
+          "name": "Paper2.angularFT_eq",
+          "file": "Pilot/Paper2Full/RadialAngular.lean",
+          "line": 15,
+          "printLine": 86,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "5d097a8b44a0b28a81ba36f3c47c043bf1645e079417f56752e80862e076425d"
+        },
+        {
+          "name": "Paper2.angular_spectrum",
+          "file": "Pilot/Paper2Full/RadialAngular.lean",
+          "line": 27,
+          "printLine": 87,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "5d097a8b44a0b28a81ba36f3c47c043bf1645e079417f56752e80862e076425d"
+        },
+        {
+          "name": "Paper2.exact_obstruction",
+          "file": "Pilot/Paper2Full/ExactObstruction.lean",
+          "line": 16,
+          "printLine": 74,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "db23d912d11472e89bb4777e6897db80767c4c2a027ea375b6869eadca10bdc6"
+        },
+        {
+          "name": "Paper2.PairProcess.autocorrelation_interior",
+          "file": "Pilot/Paper2Full/AutocorrelationInterior.lean",
+          "line": 33,
+          "printLine": 46,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "c1cb5ebf37d937dcbf739160d0176dbf24938199420f52894a17aa305dfe72ff"
+        },
+        {
+          "name": "Paper2.Rare.specific_infimum",
+          "file": "Pilot/Paper2Full/SpecificInfimum.lean",
+          "line": 20,
+          "printLine": 48,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "0141a1ab96a129042cd03ccde30730d448d9610feab764a5d3aabf705bfd155d"
+        }
+      ]
+    },
+    "2/prop:lattice": {
+      "paper": "2",
+      "line": 1132,
+      "kind": "proposition",
+      "text": "\\begin{proposition}\\label{prop:lattice}\nFor every fixed finite $R$ and $0<s\\le1$, no sequence of stationary\npositive-temperature Gibbs laws on $\\Z$ with translation-invariant\none-site and pair interactions of range at most $R$ can have means\ntending to zero and all correlations tending to $K_s$. Couplings\ncan be unbounded along the sequence, and one-site and pair exclusions\nare allowed.\n\\end{proposition}",
+      "proofs": [
+        {
+          "name": "Paper2.Lattice.Interval.fixed_range_obstruction",
+          "file": "Pilot/Paper2Full/ZeroRange.lean",
+          "line": 80,
+          "printLine": 93,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "sha256": "396113b3b81f7ffb77cdb7fa48a1d475f9a00c5400f10faf21137243564672a5"
+        }
+      ]
+    }
+  },
+  "modules": {
+    "Pilot/Analysis/InsertionEnergy.lean": {
+      "sha256": "c7067c4521c0c428e8c061d587fa4b98de4b40c9690e190a3ecf15b4e80e07f1",
+      "lines": 138,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper1Closure/WeakLimit.lean": {
+      "sha256": "c25ff1645686a90e9bbd3101bbb9771c5083677a627b2f134ebcce46b5c71ef5",
+      "lines": 74,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2/DistanceRigidity.lean": {
+      "sha256": "308074bb8fc36d878b98ee928a0b698657dc0a043c1a45277f7afddf97373507",
+      "lines": 1289,
+      "axiomPrints": 59
+    },
+    "Pilot/Paper2Full/AutocorrelationInterior.lean": {
+      "sha256": "c1cb5ebf37d937dcbf739160d0176dbf24938199420f52894a17aa305dfe72ff",
+      "lines": 48,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/BatchDistinct.lean": {
+      "sha256": "893755fbc0618356abd10c55857426036b2601b871d6f0f82b6b4730aabda9ca",
+      "lines": 84,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/BatchVoid.lean": {
+      "sha256": "19371c16ea21897c6d03fa1349418dad4d4dba488eaabccdb48d198a532305ac",
+      "lines": 75,
+      "axiomPrints": 6
+    },
+    "Pilot/Paper2Full/BoltzmannCampbell.lean": {
+      "sha256": "89c1ea20b0441b023689201d46ed9a545d97f575ff116b1d3d141262ecbf6c0a",
+      "lines": 70,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/BridgeLimit.lean": {
+      "sha256": "8365bbd4717fbe2bfa1962cc65a7e14278992d8fb0a7a96209b90aa1187c6bb6",
+      "lines": 65,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanMeasCount.lean": {
+      "sha256": "b2eade3898a4e3a6a0548f05e4005695b1aa7dbf72ba0a833836e649e97d577c",
+      "lines": 91,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/CanMeasMixture.lean": {
+      "sha256": "efe30aea7b7a9b2331d560a57d156a98a8fffdf1779af7fdd2de3c4e4b9b9b48",
+      "lines": 58,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanMeasWeight.lean": {
+      "sha256": "5938e839b266fe1150b81c590dd3db67d1630c3066f42cdb88b458dc7020c99b",
+      "lines": 86,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/CanSpatialAverage.lean": {
+      "sha256": "e8b0e04010aae47ab428a7e54c40c240b146b7ba9c66f67b6886aabf8e9b6c94",
+      "lines": 84,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanSpatialLimit.lean": {
+      "sha256": "0cef85cc7644eee4ce980a9f61aa1a2a5f942f01c2da88617db3c1140643ffe6",
+      "lines": 42,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanSpatialWindow.lean": {
+      "sha256": "5bb5b7d0e603643b45d1352f4ec3cf7e09e3932266ab400be3ede1c83a923d56",
+      "lines": 81,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/CanonicalAtomic.lean": {
+      "sha256": "44c0fd24ad79e8085375c6a7d55be661eb34f764ef45413fdba1bf0daf4b8605",
+      "lines": 63,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalBoth.lean": {
+      "sha256": "ab5245fcebcdb69cc89124494c4ea6829fc94c226661b5fd9dab3cbff2d6b6c4",
+      "lines": 28,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalBox.lean": {
+      "sha256": "29b4c063e322617e9e11dbb82a325a4d2d662765e93d08073bb6a6708c8cfdc2",
+      "lines": 57,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalClipWindow.lean": {
+      "sha256": "a24f329b878dbdcd6e908ed68001ea04c28337b8336eb8146fc436b19a512eff",
+      "lines": 76,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalClipped.lean": {
+      "sha256": "cdb871c4386680314d682924e115483701f4268ccc959f6f50fbf8aaf8acb7b0",
+      "lines": 39,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalCompensation.lean": {
+      "sha256": "08b491674923bedce846a7702188ef4a99e955420240a66f1d613ce3fb9994a1",
+      "lines": 43,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalConcentration.lean": {
+      "sha256": "f3cee59a17fb38c3c91b65fb364ad17734721a1826cb22deeaac1763df0cefd9",
+      "lines": 51,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalCostMoment.lean": {
+      "sha256": "d2a51b756573e044ac8acbf7f8cdcb561041235adb44323ae17d2f15ea91a933",
+      "lines": 81,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/CanonicalCountBound.lean": {
+      "sha256": "1499105b12da60160539e26b0f51014a88d852682bfed1cce08baffe31b63f66",
+      "lines": 43,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalDelete.lean": {
+      "sha256": "148e915b3e8dde4201778a6184ff702372064315c16f9ea600bca4ecd4533718",
+      "lines": 76,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/CanonicalDeleteLaw.lean": {
+      "sha256": "ba0c04d29ac27487a880bc2ba7c3523342cd9cf039dd2bcc214f95eecdc3c29f",
+      "lines": 92,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/CanonicalDiffuse.lean": {
+      "sha256": "6b21ae82c278a824e994537177a1e31921a60c72a8394af8cdc7ea39e07ce4a3",
+      "lines": 42,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalDisintegration.lean": {
+      "sha256": "83cb71cc67c3573ca92b633a26822908206e4acc2cedb9aee1b20ef1c9f6b7da",
+      "lines": 57,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalEighth.lean": {
+      "sha256": "0e696e334501cd2211b952c59c95a8aa4db4475af19597a4ddf737f95675bedf",
+      "lines": 46,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalEntropy.lean": {
+      "sha256": "8049a7c13a6d2de06faf9ae0e1b868b61b25cde8a665b37c0bdae629be122cbc",
+      "lines": 29,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalErase.lean": {
+      "sha256": "0012b95c94beaf7a3299cdd7ca68c6192829bfc36fe1485a9fb2792d36db2e9d",
+      "lines": 92,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/CanonicalEscape.lean": {
+      "sha256": "b7a4efd4443e06094f67ff8ac3e8339c9d889dec26dbe6c076306775fd42f81c",
+      "lines": 71,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalExample.lean": {
+      "sha256": "d0fd368cca6746171a463d7d850199452c813b41416df5b97cd8bc067e23980f",
+      "lines": 20,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalExclusion.lean": {
+      "sha256": "d5593394aafb3ec257f190e20da9859479ce4698381f443adc8fcf5059c35bc7",
+      "lines": 26,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalExterior.lean": {
+      "sha256": "152cd3b46088fc19ddaf525443ef004dd91bf36a4e9003732d2ec1afc524d417",
+      "lines": 39,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalExteriorAE.lean": {
+      "sha256": "f81f211ce16280d2386c84a44950236709ad6f0852ebba613d4937bb59b1d4d5",
+      "lines": 65,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalFinite.lean": {
+      "sha256": "c19aecca25eddc4a40c9e4774a05433727e84ae267b61e9954cd8d2ca8c8d486",
+      "lines": 34,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalFiniteReference.lean": {
+      "sha256": "c417d080d84c8edd381bea99293c4fb55c9bb0634b97dcbffc4697e9f322815b",
+      "lines": 58,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalForbidden.lean": {
+      "sha256": "296170371052e34d124b06529dcda8055e8ddac08d6176dc3961bdcc87a8c05c",
+      "lines": 45,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/CanonicalFubini.lean": {
+      "sha256": "0f62e911519c06ab93c5ad17607ba98142425b18af4806f09924528a2a0ded3c",
+      "lines": 52,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalGap.lean": {
+      "sha256": "99e2b8456a11d74bc7dc913ce7a5f829053a59fe9e0f9c81fd7e70e3b8c418a5",
+      "lines": 86,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/CanonicalGlobal.lean": {
+      "sha256": "d80943fb65a6f7b2003ea381360dc6d7215dc2ee4fa2cf293a1ee807941fc3dd",
+      "lines": 89,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalHalfMass.lean": {
+      "sha256": "1ef44e012577c208b418034ff781448e9b3b0b5867801f3d0ebf5c9510ace601",
+      "lines": 79,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/CanonicalHardcore.lean": {
+      "sha256": "925e3625d282cc01225948f5c26fae848fdc126396091b1c8b43b4c06cacef25",
+      "lines": 79,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalInsertion.lean": {
+      "sha256": "a8f14df7464a653fdda7b44bb2dc98666d0b0bf17548d1b973f302b7129c56ea",
+      "lines": 41,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalIntegrable.lean": {
+      "sha256": "c16601f3f431cd2bd5cf9b402500207a858f658a429d92ad7f17c3e9ef778fbf",
+      "lines": 36,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalJensenCount.lean": {
+      "sha256": "b40a3a291605bd9ee1646df9fb7307b84c67b6f320d3a529bc5cebdbf78b193b",
+      "lines": 57,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalLowCost.lean": {
+      "sha256": "34a35c5885eb866b32cf24cfd4946755dc1d3a07ea48cdadf6055281e7935581",
+      "lines": 49,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalLowCount.lean": {
+      "sha256": "38038fbc86fc0baec1a8ef222c1f5b4342ef723e166bd46171731d9183bb5881",
+      "lines": 43,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalMarked.lean": {
+      "sha256": "b67d689a2fd5d3a8394dbb8917dd2e568a2b81472e26c4ec9b40e025d0b3721b",
+      "lines": 47,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalMassBound.lean": {
+      "sha256": "6f2d83e7ffa97970ae2a2a3a7c97fe28b01ca1c0ee2447c92990af17deb77158",
+      "lines": 54,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/CanonicalMassTransfer.lean": {
+      "sha256": "4182a0684a3d70d58e8af7994b159ae6510939159495968202bdfcb78b46c2ee",
+      "lines": 104,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/CanonicalMixedEnergy.lean": {
+      "sha256": "88ec9d4709e3c08c9d82850fc27f271eae3fc0cfd2d17691ca5947e5ea865053",
+      "lines": 72,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalNegative.lean": {
+      "sha256": "602dbee9d871f5686c0809dec4100281043937f6c9733654017060a84297e0bd",
+      "lines": 28,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalNegativeCost.lean": {
+      "sha256": "6d2fa35361fce8a6297ab35eb8af47f228b10d3c08a7591160c4404feef262c2",
+      "lines": 67,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/CanonicalNonnegative.lean": {
+      "sha256": "544ac5c53a23afe722a025d1642f39d9a46c6dcfc2e99566e62a63efe8f5a480",
+      "lines": 95,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/CanonicalNormalizer.lean": {
+      "sha256": "3f68641adf7a6303ff63f340a314d0763d9f50e0a221a57c84a74674faed9ffd",
+      "lines": 31,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalNull.lean": {
+      "sha256": "e1c23280a179886ac59b8ab9eeed51a96fec0ff535754c48c3edc25ae5e6e35f",
+      "lines": 74,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/CanonicalObserved.lean": {
+      "sha256": "7b6074566a141ee218efee6237a655889013ccf47923ab3ab6edfd9a1ac0b6a9",
+      "lines": 65,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalOverlap.lean": {
+      "sha256": "471192f3ea38e9ec3ab888e0403bb079f9c145916a519d19d96dba1bfa2bf652",
+      "lines": 32,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalQuadratic.lean": {
+      "sha256": "5d9668f7c1ed7c3c0b1500edfd103a75fe1abae0c2479055f56a20187bd28936",
+      "lines": 61,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalRectangles.lean": {
+      "sha256": "2546fe9d6f43647459c81a9875ec65d17f1d7b313676e41c308c149510628d7f",
+      "lines": 63,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalReduced.lean": {
+      "sha256": "5aeb7a0a012ed9629121b393109f2b468f3631e238a4593f1769ec74c0bd0538",
+      "lines": 61,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/CanonicalReference.lean": {
+      "sha256": "e431016f6b3895e289aaf8cb8fbbe0b64ce389cfcf7ebcfe2043c694bf521605",
+      "lines": 52,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalShiftDecay.lean": {
+      "sha256": "90107ca1f7fc3c98c8dea8089d6f388bbbcf53cc62d0681402c7b510615fca8c",
+      "lines": 82,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/CanonicalShiftGap.lean": {
+      "sha256": "156bf0e30b18a4aec31153b568cf25a8994aa526bc628224dbdc167335a92332",
+      "lines": 81,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/CanonicalShiftRigidity.lean": {
+      "sha256": "2ee79ef3ace5e80eab033df910dfcb7c18a8d0525dac2a84db1e8c207845c3a9",
+      "lines": 70,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalSigma.lean": {
+      "sha256": "8aa8b67c3462a83ec002e8508f015564a2ef475a117685852dcd98b3097be4b9",
+      "lines": 93,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/CanonicalSigmaFinite.lean": {
+      "sha256": "47ae667e678d57e54d2e32df4de033b6c2ab63a36ea595c0b6ef892cda00dc88",
+      "lines": 81,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/CanonicalSite.lean": {
+      "sha256": "234c705678c0de1aa55fabad96bdd561b7b55ffd0d8e0f02e245c4a7fe78c3aa",
+      "lines": 53,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalSmallEvent.lean": {
+      "sha256": "b1ab61f2625ff468a6489c713f8a327e6f35a2a4d7aaff6af1dbb9d29e831a38",
+      "lines": 55,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalSpecification.lean": {
+      "sha256": "819ebc10528837340e83e8773aea365d7bc9eaae5ef74fc8b39a7bc75c027b53",
+      "lines": 45,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalStratumLower.lean": {
+      "sha256": "e8e35e109e2a66724c6d09d13c14ce109fce2c0da95601473dbceebbfbe9bbdc",
+      "lines": 71,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalStratumRatio.lean": {
+      "sha256": "60f00ba3af1040ca6d13767028e848cc038203c2f290d0d35586b6635e8ed83a",
+      "lines": 63,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/CanonicalStratumTest.lean": {
+      "sha256": "dc6079e4fdf5ad9db43b746d464a4de8d2cc61755b02690e341da0707add127d",
+      "lines": 84,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalStrictSign.lean": {
+      "sha256": "0888ab3cc2859506feb951973187cf658a3e4c717ebe0f27ecb13c6c31db483b",
+      "lines": 106,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalSuppression.lean": {
+      "sha256": "cfe46a836c907bff15289005818f81822aabaf9c74fef8a24e9f6da43657f1cc",
+      "lines": 63,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/CanonicalThreshold.lean": {
+      "sha256": "f7e1e070a64bc97632c5f8141ccb3ffe154ae512475708b79df7a3a16ece76a5",
+      "lines": 62,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/CanonicalTransfer.lean": {
+      "sha256": "ac86fa7832d15e69b949168f937bdd6abdef36b80cb43b70bb763e89b15e33d4",
+      "lines": 57,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalTrialBound.lean": {
+      "sha256": "c0d24eabcb7020735c6f3715974c7cc126491f50bfe228c46c414bbb368cb49e",
+      "lines": 79,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalTrialExterior.lean": {
+      "sha256": "1e3afcd845b5727536a2358575523198f76e4aef69a169236a45032cb36033b0",
+      "lines": 59,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalTruncation.lean": {
+      "sha256": "9af159e4d4888f1f9cf04ed4ded6bb610ebf7b950973c59ccc08e4009beda7e9",
+      "lines": 83,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalUpdate.lean": {
+      "sha256": "546e1e28430b15ca5011ce9ee42cf27781e1ee7869d4baf4f0481e0d0a444332",
+      "lines": 66,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalVariance.lean": {
+      "sha256": "288d707b20d64a053bbfa88dda4d22dbe15f2fbf5155fa2cb945066308d276ec",
+      "lines": 52,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/CanonicalWeighted.lean": {
+      "sha256": "495e54b8bccb67c8e2d1fe0939505943e7e045e4b2d373a7a7d99dac63f0e98f",
+      "lines": 106,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CanonicalWeightedFinite.lean": {
+      "sha256": "4d00d9b42aabee6527959f9ff19c229ee17a0adcd810e07dcbced03af4631198",
+      "lines": 65,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/CostBound.lean": {
+      "sha256": "822ce8a451a7e06c8857979bcdbb604a69c7541bab659f3c79235ca52bce3777",
+      "lines": 70,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/CoxCost.lean": {
+      "sha256": "4c16ef7b932be9219add599f909b4bdfcff6bc78df1c7ffbd1432eb85e5f6d4e",
+      "lines": 78,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/CrossMoment.lean": {
+      "sha256": "8f06585d9e9333eabc2b414b892c3c11373f6f57ebff25ee1e1184cddc3c1a41",
+      "lines": 70,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/CubeEntropy.lean": {
+      "sha256": "196944c6f02fafeb83f87acce6320f64bb7d4a5d808daef1625f7c264e35ae17",
+      "lines": 64,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper2Full/CubeExhaustion.lean": {
+      "sha256": "99fb18ff41ff2f44b1398de3052da8056e3887836f07ddd2b8ba014fba8e3224",
+      "lines": 43,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/CubeGrid.lean": {
+      "sha256": "47c72c4a717f6f448d0fe02a80d888bce6f473105c242fbde18a5d96b4186840",
+      "lines": 78,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper2Full/CubeTiling.lean": {
+      "sha256": "cb8f4a32ee6c00334375fefb9c5cc6ba8fe1e87ccb5d6f5da6a575c7af470585",
+      "lines": 72,
+      "axiomPrints": 6
+    },
+    "Pilot/Paper2Full/DensityControl.lean": {
+      "sha256": "93ef22acfffe29f61b87c67cd29602e8bea910d682854cd5ceb27a875b7425a6",
+      "lines": 41,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/DimerSplice.lean": {
+      "sha256": "51aa267593b28e6f85c8bcaa9daf1292742dfec097b930bc18a44564a474a64b",
+      "lines": 224,
+      "axiomPrints": 18
+    },
+    "Pilot/Paper2Full/DimerWords.lean": {
+      "sha256": "1462fecd26302ff40a9bbd37aa408f5ec4d59e89405849e82442077aee068fcd",
+      "lines": 151,
+      "axiomPrints": 10
+    },
+    "Pilot/Paper2Full/EndpointLimit.lean": {
+      "sha256": "df30982e074531c799fddf9add756caa6250d40f377d3b06aee8d7d1e19a6ef1",
+      "lines": 145,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper2Full/EndpointObstruction.lean": {
+      "sha256": "c6883a6a749f2cc63723d0dfb699b8f76c4d2f915cee192c19b172c216a31c77",
+      "lines": 143,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper2Full/EntropyCopies.lean": {
+      "sha256": "16605f7fc3cd11bde031ca640c031f00f45103ad22a9df8c964f08766165ff08",
+      "lines": 76,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/EntropyDensity.lean": {
+      "sha256": "d97488ee3a24e9138b634a7d5935df63b0ad67e2e468efb642c641b6f8805440",
+      "lines": 78,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/EntropyDual.lean": {
+      "sha256": "6793a9fe42873725bb449acd24a6a2ea3d79e67650ee013e94dd876ab86ca3b9",
+      "lines": 86,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/EntropyImage.lean": {
+      "sha256": "0ff87401b34617345e1b16eb8a8e62e3c92841b8bc672e8cb7bacc82e17a9ab4",
+      "lines": 30,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/EntropyIndependent.lean": {
+      "sha256": "96366c8bfee4dcbc4d565cb97a520648fd8105b94152f0f2615f4342e9f4655d",
+      "lines": 54,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/EntropyLikelihood.lean": {
+      "sha256": "d935a3423cad9cd3e551522c5653e06c55faad76f6b40dfeb1a945494b377e87",
+      "lines": 35,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/EntropyMix.lean": {
+      "sha256": "0f1f7b02f630e0c5e9458e1f1c0c474de8b211a92042adea83c7650ee1c8c65f",
+      "lines": 39,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/EntropyPacking.lean": {
+      "sha256": "7587e1f2e3e42f1ab53fb2cf0a8bdc4f1962194c5b607e1d65a06e0ed71c6492",
+      "lines": 50,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/EntropySharp.lean": {
+      "sha256": "9ac7f0a49002e69e2309b333702fae384b73213d309837b3b64c2b471d9f6616",
+      "lines": 48,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/EntropyTest.lean": {
+      "sha256": "e65ebd079fdf552ceb9222c4485dac444878b67306fa24ecd322c747f31e97d5",
+      "lines": 72,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/EntropyTruncate.lean": {
+      "sha256": "1f7eda91f3a8b23bc0ecbee78d536ff6c9b0cf3467e0a5945713224c757448cd",
+      "lines": 73,
+      "axiomPrints": 6
+    },
+    "Pilot/Paper2Full/EntropyVariational.lean": {
+      "sha256": "1a203487fa1fa66fe3b44e92b361ac4cfab47def5a02cce6bb5c544a6cbd8665",
+      "lines": 71,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/EssentialApprox.lean": {
+      "sha256": "e6e7c2f4f4b2bdb6081da4b7f6fc311cbbed60551414278e6aed3761be4db703",
+      "lines": 29,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/EventTest.lean": {
+      "sha256": "782f3888fced611068ad12d92437441a0e2e92edcbbcc7fc65a682f8128cbeb3",
+      "lines": 83,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/ExactObstruction.lean": {
+      "sha256": "db23d912d11472e89bb4777e6897db80767c4c2a027ea375b6869eadca10bdc6",
+      "lines": 76,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/ExcessTest.lean": {
+      "sha256": "bb2a46a0ea102cb1bea5ac1ba042892c173cd5ad1e1cd05fe91094fcfac56a21",
+      "lines": 49,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/ExcessVariance.lean": {
+      "sha256": "b43dda417ee88a12c09c9b8d9bc2834c1fc8e5f08493be920c32e7b05b6f3917",
+      "lines": 78,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/FiniteGNZ.lean": {
+      "sha256": "a98f7652eff1bc6e78feb8619b799f78cf44def8a97388c78951e6967e256eae",
+      "lines": 610,
+      "axiomPrints": 49
+    },
+    "Pilot/Paper2Full/FromGNZ.lean": {
+      "sha256": "1640f2a6fe568977affaf506a722d01b116f21e43ce00f17774198c74dc0bc96",
+      "lines": 51,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/GenericDense.lean": {
+      "sha256": "832221f8e9958077b6403e6765b6ab05a4e738413f3ec0a779c68089456c1112",
+      "lines": 91,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/Geometry.lean": {
+      "sha256": "0a8e2df1b9f02d46576b670c69c25514910c521233d546421d1f03e2d7305959",
+      "lines": 496,
+      "axiomPrints": 16
+    },
+    "Pilot/Paper2Full/GibbsEnergy.lean": {
+      "sha256": "7eb060259371074d65c5fde5feaed32b4f771a274115cf0d3cb01582e4fc75fe",
+      "lines": 280,
+      "axiomPrints": 10
+    },
+    "Pilot/Paper2Full/GibbsFiniteParts.lean": {
+      "sha256": "a1da0be1ebc676b5fef3a482147e3318d7d7c88ffdb9e8db2eb0434bfe12af52",
+      "lines": 54,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/GibbsMoments.lean": {
+      "sha256": "96f09b64ce7247bdf19eacf3fde25c03ccc3d70424818f2820d0bf8b4cddc789",
+      "lines": 154,
+      "axiomPrints": 10
+    },
+    "Pilot/Paper2Full/GibbsTests.lean": {
+      "sha256": "1081ccc54bf5a1f5e65deb9ab16a9d7c3256c8accebc7a7fe1d9edcde5e94a3b",
+      "lines": 50,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/GlobalInsertion.lean": {
+      "sha256": "54f0114ebbb931552f537409bf8fabecab3279c7989875501bdd2cd6f98d41c7",
+      "lines": 55,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/GrandDivergence.lean": {
+      "sha256": "22f7217d4cf3878d5154ae29de66d2e497b527440c60e593b720c89c7de3f4bd",
+      "lines": 46,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/GrandExclusion.lean": {
+      "sha256": "8db7274ad4d7ef88a76c1b113c27983e60f36e2fb20f5db726f3584dba24b775",
+      "lines": 30,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/GrandMoments.lean": {
+      "sha256": "4a8abd636799b35d70bb7b9c5cc0a45f2c1c5398ba93010702af9430f236f2a4",
+      "lines": 50,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/HardSupport.lean": {
+      "sha256": "af03d9604889092855480d57766e06c3f139c73fe3455ee94354258e33c3efa5",
+      "lines": 119,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/IndependentSum.lean": {
+      "sha256": "3c5cf011e53975554093e2d27ae58077efa6cef9c968a72c3d3864b31dca5b60",
+      "lines": 88,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/InsertionCost.lean": {
+      "sha256": "e19404e231fb3b30f534d4ae789dc013bf3aeffb1d1f8f368120b611c521dd80",
+      "lines": 77,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/InsertionMoments.lean": {
+      "sha256": "767e6a52fc5ca88b1e4760afcafbd3d00b656d02d7d6dcb4e1bbed67e62da6ce",
+      "lines": 35,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/InsertionReplacement.lean": {
+      "sha256": "05b17b525851f163072c04ccf089d73d2396a55b9b13964a6bd55913624807b6",
+      "lines": 57,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/InsertionTest.lean": {
+      "sha256": "5f677ea18355aac59794d33254b8935dad52eefadf877a05d3dd45383d5e95b3",
+      "lines": 43,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/IntensityVersion.lean": {
+      "sha256": "6b0d263d6127851c9d0434f00c0fcc054f1a702a93f144b7c3feed4d0e5607a6",
+      "lines": 75,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/Interior.lean": {
+      "sha256": "7a573218e70b637dc6ffd459515294f554e0bcf055c120714864a42c031619e6",
+      "lines": 137,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper2Full/InteriorSpace.lean": {
+      "sha256": "243ade504838440871a347316f68228f423798da72d3e84eb857065d5b7c2d90",
+      "lines": 101,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper2Full/IntervalLaw.lean": {
+      "sha256": "c16b26e25bdf6692619c15ac9b7f3e2faa161a328f6ae204c8f21720a61bb669",
+      "lines": 249,
+      "axiomPrints": 18
+    },
+    "Pilot/Paper2Full/JensenEnergy.lean": {
+      "sha256": "2c0581dab5bc6e754bdea99d71b6f5687fadaf5729d937160d910823c1bdf2a8",
+      "lines": 78,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/JensenKernel.lean": {
+      "sha256": "78710c0c5814cd6c368f3351b756e2ef19bbda764702dc3abcfbc39d4ec493c6",
+      "lines": 101,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/JensenPartition.lean": {
+      "sha256": "44b50ffb136bd5c41052cc570e1a1b7331f697011229be6dffad0c96f6d97a72",
+      "lines": 75,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/JensenResample.lean": {
+      "sha256": "c983c90d7caa3542ec553dd154cc438caedb5ded7d6702604b624e9097998c95",
+      "lines": 65,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/JensenWeight.lean": {
+      "sha256": "90ef239cb1f0094715f9d3d286d1c968adb35b0feeb394b51957be5742c33d73",
+      "lines": 76,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/LaplaceDivergence.lean": {
+      "sha256": "fbb15c524a5ed7db9934e8d81d8b093e4a3172aa150e5d91d2bc4c645be391a7",
+      "lines": 56,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/LaplaceMoment.lean": {
+      "sha256": "10d95162c2fd088dc11eb09efc193750664c8177a78926f4d1aca79f8fa3f185",
+      "lines": 70,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/LaplaceVariance.lean": {
+      "sha256": "70079d84c24a9be759990c6a506e07c24244233f06d75b71f70c7e1ae8f05800",
+      "lines": 52,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/LatticeGibbs.lean": {
+      "sha256": "3e0dba9fab855931f2ce64d74d3a6b32e438d526a8ecc4eacdfaf03686f99889",
+      "lines": 60,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/LatticeLimit.lean": {
+      "sha256": "8653aa638f1cd8f2acb693438e9dbd8ff84d3829b651a55856c4d16ae110d2d9",
+      "lines": 358,
+      "axiomPrints": 18
+    },
+    "Pilot/Paper2Full/LimitDivergence.lean": {
+      "sha256": "346699a729b8f08037c83ce06aeb0bd240d146f54f3cf5288b1c3412352ab0ca",
+      "lines": 53,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/LimitGNZ.lean": {
+      "sha256": "b29e9cf8025ed928dc4d10206f02300f434b20a0f7b97d1b01f9d60912abbe80",
+      "lines": 51,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/LimitGrand.lean": {
+      "sha256": "506e20f7cc5b0b9af20d14fc7aa89be02907a5a0b88e6e32fe11e609fb3bee20",
+      "lines": 45,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/LimitMoments.lean": {
+      "sha256": "1fe38cbc12af732b2ca0e7569d2b173529abf337e338ba309ec3536e4f990ad7",
+      "lines": 66,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/LimitTestProduct.lean": {
+      "sha256": "c7bae8d9f95698e19192d6f5af98c42cf066a15bffc8c3648fa280633a58a963",
+      "lines": 39,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/LimitVariance.lean": {
+      "sha256": "026ef170b1306f422b68212ade72e8e6ab0ab71683ce4d0e50355d46d399167f",
+      "lines": 77,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/LocalInsertion.lean": {
+      "sha256": "c02f00eadd1220d83c8375e291786678f4115b08d01946037787c74c057ee85a",
+      "lines": 61,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/LocationLaw.lean": {
+      "sha256": "9965d90dba3f055b2f558b928ad8af9385c16aa20f3c471f17c661b996b1c65b",
+      "lines": 68,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper2Full/LocationMoment.lean": {
+      "sha256": "70dbdc94865b4eaba025155b1e3de2e24794b4a6a371837b1e2814d4908c6d72",
+      "lines": 61,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/LocationRatio.lean": {
+      "sha256": "3c41c2f48dba39eedbef5653d32de0439df729ccc216b2ce19913854876527a2",
+      "lines": 67,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/MeasurableRate.lean": {
+      "sha256": "2f80a44b4476daa99cd60cbf163a1756cf840ca2efd126950b99efb08bc6f1c5",
+      "lines": 46,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/OddWindow.lean": {
+      "sha256": "3fe1cddc3e67df778ea05cc06c032286f1f0f9754612bd1c75488be096b5321c",
+      "lines": 170,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper2Full/OrderedEntropy.lean": {
+      "sha256": "3684ed0d34662b61c9e09a5ca77490c5637dbb650cfd3363cc5236ea55597fab",
+      "lines": 52,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/OrderedMoment.lean": {
+      "sha256": "e08cffa876b799011f648647d6887afde0e68f1a624dac5dcfa8d4b69d55f246",
+      "lines": 69,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/OrderedRatio.lean": {
+      "sha256": "6094c53705a3e50f220239696dbef76187d29e3521f7e873e461a71226e61ec7",
+      "lines": 50,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PairClusters.lean": {
+      "sha256": "dc93f9535ca82bd6aa1029700a62adb3148960f402e5f65874ff5cf44484933c",
+      "lines": 427,
+      "axiomPrints": 35
+    },
+    "Pilot/Paper2Full/PairExclusion.lean": {
+      "sha256": "99a187af2f8c6142539cb00c938ecf76c71863251d6aa3fcfa792ab5fc8ed338",
+      "lines": 73,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PairGauge.lean": {
+      "sha256": "d1c659d86e7a900d9cf046f9290badd7580ce3993e1daa468784ff9950b98ece",
+      "lines": 106,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper2Full/ParticleDensity.lean": {
+      "sha256": "1c630bb78d65b1e83bb8a2f2376d43445e7d63f255204088867467f58087934f",
+      "lines": 69,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/ParticlePairs.lean": {
+      "sha256": "8dc5e358374984247f5b5e74b6f6ca87aa01714a56f0e10bbf90d9e9fd0f14b0",
+      "lines": 65,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodActualTests.lean": {
+      "sha256": "162fe19d71b34bd2c1a91a933ecf1c431c348babadf292f1704d55b75a70cc0c",
+      "lines": 92,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodApprox.lean": {
+      "sha256": "90bee3265692b9711ef058add39e554b790c94bd2ab2bcb060b75cf3cae45dc3",
+      "lines": 101,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodBorder.lean": {
+      "sha256": "1c9e6ec6d0505d55f4f066daf59b92c4322f0d033cec480064fb41393b4e8eeb",
+      "lines": 105,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/PeriodBorelClosure.lean": {
+      "sha256": "b57239fea748946d895880e49ae96a31c99331e3b5c448593edb93e7da5adeab",
+      "lines": 78,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodBorelCount.lean": {
+      "sha256": "ba37df582120036bc5408ae49a843242f1934abd8d3121e1862266c4f2b2114a",
+      "lines": 63,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodBound.lean": {
+      "sha256": "9bd6025f704695831c9d84664a21a38007ec99ae0b581c2813d72ae7f524eb3d",
+      "lines": 59,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodBoundary.lean": {
+      "sha256": "79ce795a9b587e044d11d0b37e89b573d8a53bf5456af1aee8677a85d40a331f",
+      "lines": 82,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodBoxes.lean": {
+      "sha256": "09ab7259c482fbee08c350ecb87c5a93b5362658861942a6b7ea385e11b4def3",
+      "lines": 131,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper2Full/PeriodCenters.lean": {
+      "sha256": "d1189d388a87954083074bf3be133e08fdf7a6cc8c07d240479e9cbbd328c258",
+      "lines": 96,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/PeriodClosure.lean": {
+      "sha256": "64ef4df481368666c388e871a0674f34249464fb04047aae6461e35e9c692879",
+      "lines": 95,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodClosureAction.lean": {
+      "sha256": "49e0954801c4f67f746d70652abc696ebeda0bc626546044898f8b8780f7c3d6",
+      "lines": 89,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodClusterRange.lean": {
+      "sha256": "5fc024b654685b909d7c64ec5560065670db2e40541bb15d72510a87cdee8cc7",
+      "lines": 52,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodClusterTests.lean": {
+      "sha256": "96fbafed3b6930d0c0fe7f83b1aac72cc4bc30b198b6b7aec4c32575580d031f",
+      "lines": 126,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodCompact.lean": {
+      "sha256": "f467ae60af09e27eb1c0b375cc9fb6b9cc6449e59dcff6f21d8c22f84f72947f",
+      "lines": 95,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodCompactFourth.lean": {
+      "sha256": "6935e310747dd839a9ec4e86fc90e0a576dbdcff3332c807197c188accbf934d",
+      "lines": 96,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodControl.lean": {
+      "sha256": "d6d3a0119a0e87f423753fbaf84d6e2c204c35276198fc49076beeb86fdc568d",
+      "lines": 91,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodCoordinates.lean": {
+      "sha256": "17ba50558b4ca4110bd3dd8cab0ae5b9cbd7de03de404791f67979c9456f3231",
+      "lines": 88,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodCore.lean": {
+      "sha256": "14b2fdd03b8461d077b7c41fb39301f749003afd2a04a9e45261782d71274844",
+      "lines": 52,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodCount.lean": {
+      "sha256": "1dfce223ac4b6fe6c38a9603825ea9bb4a2b38fb8f5dd917402ef82afa4b94e6",
+      "lines": 44,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodCountFourth.lean": {
+      "sha256": "0cff6a06892b6df9ffad3c455d54ac4af6abffc5d7c75cca080384f4a67676e3",
+      "lines": 84,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodCountTest.lean": {
+      "sha256": "732880bbf658877bb09f7288a17abf87566553812bac8891d228c1567ad50a00",
+      "lines": 125,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/PeriodCountingLaw.lean": {
+      "sha256": "c087dd0f480647f675ff27d61595eb6595bf7068d365ea1434ea0bd9d34916ed",
+      "lines": 110,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper2Full/PeriodCover.lean": {
+      "sha256": "1009663e44b512b50a823f8a22bc723532b7ce5d9ffb50c969feb5ea08a4ade8",
+      "lines": 107,
+      "axiomPrints": 6
+    },
+    "Pilot/Paper2Full/PeriodDLRClusters.lean": {
+      "sha256": "39f48c5875aceb8eb6260bb467d73c5a2c3452c714769be926e80da4eaa2a6f8",
+      "lines": 75,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodDLRCompact.lean": {
+      "sha256": "891caf70bf930d6342eaab0645a17420d1bc6ecfb6ddd1802f1b3f4ecdc16aca",
+      "lines": 52,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodDLRExtreme.lean": {
+      "sha256": "35ca46a94b869a702c3bd73df10d6158776ab8fa9c60af2584188f5b5cce89a4",
+      "lines": 27,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodDLRFourth.lean": {
+      "sha256": "ef4935baa7493e6104379c6cd19eac84b150bb1d0777eaa315728295a361a28c",
+      "lines": 70,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodDLRSimple.lean": {
+      "sha256": "ec72d5daa98619d383dd173b074f4906d411a8dc27fbe71f37547c7e93efe7f3",
+      "lines": 82,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodDense.lean": {
+      "sha256": "7de73e0d20faecaff689fb2f9d4cd5d1aa869b3f1a73a64fea78a240eaef3c3f",
+      "lines": 83,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodDiagonal.lean": {
+      "sha256": "ce7ff37f7cb67ff2ef9aff1fcc56a2c8642c66733faf8257b496f9f5077cfd02",
+      "lines": 62,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodDilation.lean": {
+      "sha256": "213a5160612e261ec8861d93b024f29c71efe95d3128b40a2abd8ab8be3c1f6c",
+      "lines": 97,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodDiscrete.lean": {
+      "sha256": "dd482974bd64f4ee2fe96633bd699069af1f3b97d3f9988b4995b14b49d3ad0e",
+      "lines": 92,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/PeriodDistanceClosed.lean": {
+      "sha256": "9e7c2790c95508a9eb1782ed32e9124ea3f25c7d141f071e4382fc7c5a962fac",
+      "lines": 53,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodDomination.lean": {
+      "sha256": "d84f928dcd24528f0506ff8787a22634a4aba1b4480efe6f70f8f06ad4477817",
+      "lines": 88,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodDoubleIntegral.lean": {
+      "sha256": "31c4b7fd5bdc54f2efb3d5614c9cec2b79544b5605a2ba6b35a60d9cdaf7aaf2",
+      "lines": 37,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodEnvelope.lean": {
+      "sha256": "8ed018f18ce5221a6a33ade2bea01333049f015f912bf2cd2d00f8474fe4a743",
+      "lines": 122,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodErgodicCandidate.lean": {
+      "sha256": "e3d498dcbfaddf04291c2ebef1b6404e4c65fc5d84b3ed43b9712d8ab5891ab6",
+      "lines": 48,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodErgodicPush.lean": {
+      "sha256": "a13e2308d14aac4443c44285aa7778ab7b199fa7d8c4020915049c918dc5b870",
+      "lines": 46,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodExtension.lean": {
+      "sha256": "1655b00a2c407df31d60ad5004fb30d33a12bbea3bee095decb27fa59c6965e6",
+      "lines": 71,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodExteriorBounds.lean": {
+      "sha256": "59e172d694860d0e64fd9a89505cbd8a6c14cf81465a0e0186ffe7318c37299e",
+      "lines": 129,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/PeriodFinish.lean": {
+      "sha256": "e2dc4e8eb56a7f61d9f80c709f9ce0a8dfffdee0caa72fa6bb4a42b32980e33e",
+      "lines": 89,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodFirst.lean": {
+      "sha256": "6825f7539fce3afa5dcfdfc620e47155d39377c57355764a53168c9483009892",
+      "lines": 86,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodFirstMeasure.lean": {
+      "sha256": "97a02b5cb76b2dfefd89acbf910a069be21abe93e854ea0235210c92a113e3ab",
+      "lines": 39,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodForbiddenRegion.lean": {
+      "sha256": "5e829f5cfe96f2b2a46f5b39151bea7ddcd943ed7e10781ffa8d7d998057d807",
+      "lines": 28,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodForbiddenSupport.lean": {
+      "sha256": "bcb7f2dbe70a3e94975372e973cb3ecc9fc96b2754378ff22240d394279cb00f",
+      "lines": 99,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodFourthTail.lean": {
+      "sha256": "84ae43520e7f5b5a5211410f8739fa36c2bca6d873445a163394e2f92c5b5aaa",
+      "lines": 96,
+      "axiomPrints": 6
+    },
+    "Pilot/Paper2Full/PeriodGibbsSelection.lean": {
+      "sha256": "d1f1ddcf6af1fbc6d68001bf81e6c3d3cc813ed4e4d4e348bc0a4387de0ae4b5",
+      "lines": 150,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodGrid.lean": {
+      "sha256": "877d85e630698ea3d99f42d2c8fd46c227c424cefc6055c30a3a0f00971bf358",
+      "lines": 110,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper2Full/PeriodHaar.lean": {
+      "sha256": "3a2d30c3fd24f9542ab78b15e15f11012a902c277ac6ef43e9fa4577f3631e62",
+      "lines": 62,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/PeriodHaarBound.lean": {
+      "sha256": "e3ae1ab189f7e8875140cb0c440ce9b20e090c20e6637cd01598f3e788408187",
+      "lines": 79,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodHaarClosure.lean": {
+      "sha256": "fb29c69dc02b3837971aa40e1910691f1b9c438ee8c3091cce6cb1aef37bce13",
+      "lines": 95,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodHaarIntensity.lean": {
+      "sha256": "8c41a766a164e0575cba09394a68e2cbcfcd20ac9ca55ab57d039adb289fd3ea",
+      "lines": 96,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/PeriodHaarLaw.lean": {
+      "sha256": "59455ac8b7a5df81f03aa2fffee50fd0cb168f683cdbb50f8388b6e1746c1288",
+      "lines": 103,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/PeriodHaarObservable.lean": {
+      "sha256": "b98a00148190b51fd07d74dcd55638297dd62da25db450a43d84932c61490323",
+      "lines": 81,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodHaarTransport.lean": {
+      "sha256": "4cd3c996a35eb331fb69d3dd3614247c1618b83111af61e8ab727d9fb00d367f",
+      "lines": 97,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper2Full/PeriodIdentifyIntensity.lean": {
+      "sha256": "417559cf1111233aca038ac9896aa2d4df4106ac4f0fb03bc6fa7f5e3b200616",
+      "lines": 135,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodIndex.lean": {
+      "sha256": "6a59c7fa91f8fc4103e1bb38cab36cb40e906f00bdd3d0a6d563e5f076916d67",
+      "lines": 40,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/PeriodIntensity.lean": {
+      "sha256": "63e29c0f58b548d8914aa3c7997d4a9fc1675d4991668163663fccb391edd971",
+      "lines": 127,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodInterior.lean": {
+      "sha256": "32b0eea00f0f51fdd33826c6980b79259c897aa1ef5bdab9839dd2cb1a38ffb8",
+      "lines": 86,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodInvariantLaw.lean": {
+      "sha256": "a4ec6914f327cb7f41905e1b73e6615cf4172e2a3c7270667a51b8b19b7350fd",
+      "lines": 69,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodJointDiagonal.lean": {
+      "sha256": "0a98a073054519735638d37fbb304a328bdb3e15dd8b30a2bc1d4569fb4ced0c",
+      "lines": 73,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodJointTest.lean": {
+      "sha256": "37ca4201a24eeb30830ff257457a3b5471b70ff36b7855954c0a75f2ee478a65",
+      "lines": 74,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodLaplaceCoordinates.lean": {
+      "sha256": "46859df3d910491526fe188e03e05ff2f3239df244f35ec8b511ac51bfffd9ae",
+      "lines": 74,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodLawCube.lean": {
+      "sha256": "56d9a121eef4270beb1e790e8c733bc96d35f143b49bd82aff1cc58573756ef1",
+      "lines": 59,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodLawDiagonal.lean": {
+      "sha256": "978239c1204735f18b0890c909095388be4b9db530a88aa78ab1ed6cc354d3b5",
+      "lines": 87,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodLawFamily.lean": {
+      "sha256": "2fd9b594eb6dc885fd4384ed8667034675881375cfe8bb1687c0d96779b7b831",
+      "lines": 62,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodLawMoments.lean": {
+      "sha256": "bcd6db05e41ae120b0763cacf42c151d9fa35cec7da7a2891d54086090037f50",
+      "lines": 94,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodLawUpdate.lean": {
+      "sha256": "e2572133c5bd4bfb26b2b4e01160a5ec2c96cf32ffb37b7c1ac43cc8230dfc80",
+      "lines": 62,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodLiftCandidate.lean": {
+      "sha256": "9343b71c63eaa3cb60328c96e4ba7641416a62d3cd42c3b8f61b657588c0e9d3",
+      "lines": 53,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodListingLimit.lean": {
+      "sha256": "b6265002715585b4c678618728b3e12fd713b4e752d9e551fcecb56778aa1a8c",
+      "lines": 121,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodLocal.lean": {
+      "sha256": "6b2dff87c2f0a4e93869142b97e095a0b236ba9392f0d781a94657cbf9394ab4",
+      "lines": 74,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodLocalTest.lean": {
+      "sha256": "82ad8bf2c81bbd8510fae2011bcece639e831029e75ff346e1e829049c21cbdb",
+      "lines": 24,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodMeanMeasure.lean": {
+      "sha256": "0e46f23a69954fa30faea1af49609652fea8623fd8625707a669fcf78cd20b15",
+      "lines": 104,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodMeasurableLaw.lean": {
+      "sha256": "bbc5ae84819592d24827134dd7b762e4932d32527cf604231bf898f3e3467310",
+      "lines": 64,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodMeasurableLocal.lean": {
+      "sha256": "87c2919f6310932ae2e7bc4f974a2660a4861294b2b8f93865d63d0f6ecc973f",
+      "lines": 27,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodMomentMeasure.lean": {
+      "sha256": "955ecdf7cbe0e47af7c7bc2e18988c7f13496ec57f33206fc3d94b22f663b939",
+      "lines": 94,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/PeriodMomentVague.lean": {
+      "sha256": "4d308f0fd88b9b5e567dec04352ef3f605db41bc837c0a283a5add15653e8bc1",
+      "lines": 55,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodMoments.lean": {
+      "sha256": "568fa5c43905a6ada4bce1f23f520c20852d210f35aa204741b28f682246e255",
+      "lines": 104,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodMotif.lean": {
+      "sha256": "5ad968ef9543e4087076ea90853565294b09a4591d30d465105cd9ef48ea6f7e",
+      "lines": 139,
+      "axiomPrints": 12
+    },
+    "Pilot/Paper2Full/PeriodNoForbidden.lean": {
+      "sha256": "1ad39c8687fd561525322107fbd640ab79319b4106f3e67a6772b6b1564a8128",
+      "lines": 110,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodNormalization.lean": {
+      "sha256": "47ced1887bead1fce1313830916f48ed85f1eecf6dca38932420215078559383",
+      "lines": 70,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/PeriodNormalizedGibbs.lean": {
+      "sha256": "b2b821e4480186dc902bb9fdedfa9ed434aaedd7fb7a11753d879d1bca8061c4",
+      "lines": 118,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodNormalizedLaw.lean": {
+      "sha256": "fe956088286ac470506ff9fdabbe45a0b56a94b0ad4fd356179350a98b0c48c9",
+      "lines": 78,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodObservationLaw.lean": {
+      "sha256": "d12df78d163bf413cd11a0c6c567b09409f5c0a4d4450e3b6b668065df18c15d",
+      "lines": 89,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/PeriodObservations.lean": {
+      "sha256": "b1930e16415f643b5abeefe289ab488194dc6848788f67cf70f228ab2bb684c2",
+      "lines": 48,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodOneSupport.lean": {
+      "sha256": "8e979afa84448d755d5a74e19f6ad9f9cfa49c679d317b4d77cde5bf49a8968f",
+      "lines": 20,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodOpenCount.lean": {
+      "sha256": "aaf30f5aa344e81100c8bdd6f6e9af4232da547375a29eeec4ee0ecdc52a58e8",
+      "lines": 50,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodOrbit.lean": {
+      "sha256": "7db2008012f86c751580f390349b2366970451cde6d7ed57b2b4a23a0ff01db7",
+      "lines": 93,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodOrbitTests.lean": {
+      "sha256": "7b47c9f1bfcde75e1b3bc069c6154f022bed524c7f0e7d3568ef613ff4426f8a",
+      "lines": 34,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodOrientLimit.lean": {
+      "sha256": "645d80bbaf937fdd1311c92b2b40ed194ce68bd6e9b16f876bdf1f7f2ae20889",
+      "lines": 82,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodOrthogonal.lean": {
+      "sha256": "70a58a72f0cf31b3ba59a31136c1a7d6781068de6a434a75183190bbbfdbd990",
+      "lines": 77,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/PeriodPackingTests.lean": {
+      "sha256": "937329c893321b469d226ce55519eacdd11ff196d0400e91c73b81a96759f3b4",
+      "lines": 71,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodPairKernel.lean": {
+      "sha256": "fd746a395a9516e6ee5a6b75e099447cf2479fa31120bd6592c3b005e003f9e3",
+      "lines": 80,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodPairSum.lean": {
+      "sha256": "8dee5e976226275a2c9cc9a231b7b9aabf13e6251c928f5db9b5eeff5d5feb9c",
+      "lines": 64,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodPairTails.lean": {
+      "sha256": "f17222c17d6d3738263d847a56746663a4df9d1de236cf6e5f27348ae7798cc1",
+      "lines": 56,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodPairWeak.lean": {
+      "sha256": "518634f1299573ff5998396ca6b9877b3267489b0010dd49924c344498db7fef",
+      "lines": 35,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodPenalty.lean": {
+      "sha256": "9699def986e402482ef1c33f230752ee9b4ab7f72aa26fe71af011dc59b3d2ef",
+      "lines": 55,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodPhase.lean": {
+      "sha256": "76fd07bedd266ecf9058ea0415ccb1058830a47dd41de73c0bed500ec50d0a05",
+      "lines": 272,
+      "axiomPrints": 15
+    },
+    "Pilot/Paper2Full/PeriodPhaseMean.lean": {
+      "sha256": "d3bda4f0cde87be4bd7c02a91032728d850d8f2eb1d91eeb780626e8db5bb801",
+      "lines": 54,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodPositiveScale.lean": {
+      "sha256": "9538618b63a1ba713c1eac395bcc0fe39ebb36641873070a81192c87e82debed",
+      "lines": 39,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodPullResampling.lean": {
+      "sha256": "ca12c75f53bc6d16436e8efb3007f5984a3572e196fe84ad7f808b5172cff359",
+      "lines": 41,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodPullback.lean": {
+      "sha256": "6da0b78d6ea52f16ba93333184977419a4db9390d7e067105d72c717a8aa4f99",
+      "lines": 37,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodPushCandidate.lean": {
+      "sha256": "42bcd12ea7179a80f26d94863be9641720f868eb3a3c5b35412c0a8e9b2bcd15",
+      "lines": 59,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodPushStationary.lean": {
+      "sha256": "2b1418739ad5878d803c026eebf3df3130d8b49270e02b2e821b017045f6557e",
+      "lines": 62,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodRadialProfile.lean": {
+      "sha256": "18bbf6132c48ab9a7b75b493a62a294e54f3f313c4b2f6b2c6b86576d92dd906",
+      "lines": 34,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodRadialTuple.lean": {
+      "sha256": "ddd0e916c2c097dccfcf933d6bc42ea4a76c89563359b68ee29907046d0e8cc4",
+      "lines": 39,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodRawLaw.lean": {
+      "sha256": "2614f1015946fb93d8e58320c5196c176035aa9a7d4048c796e4287b125b7b58",
+      "lines": 44,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodRawTarget.lean": {
+      "sha256": "254bc494b92f58357e0153550d9d3a06c5598db2f6a1629f809c4b9fa2c2eaa9",
+      "lines": 51,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodReflect.lean": {
+      "sha256": "1c5822d20292fcf0733c521ce76df6a7b114f85029c1f1ab3159949da0c7ffee",
+      "lines": 55,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodRelabel.lean": {
+      "sha256": "cbc17005bf4e69b7fc5c93760f37529fa516a41f9934795b54714089cab8eb39",
+      "lines": 112,
+      "axiomPrints": 6
+    },
+    "Pilot/Paper2Full/PeriodRepulsiveSelection.lean": {
+      "sha256": "7b36036e7c82fefee9a1c93999ca94b1e90b98f802c330faee4448733fde8896",
+      "lines": 139,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodRescale.lean": {
+      "sha256": "12d93f5f4fd1018a465dab8499876b54bc856a182eb30d22b340ffba028c641f",
+      "lines": 40,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodRestrictionLimit.lean": {
+      "sha256": "30938136c1b019d3b57bfa64e962d1dc61e8ebd1595c47c6873b09cdf7c40f9a",
+      "lines": 113,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/PeriodRotation.lean": {
+      "sha256": "7bc3d92cfec053a06f9d01b8496608ace3e6971ce4141a5b256a4c2eb868f8b4",
+      "lines": 61,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodSample.lean": {
+      "sha256": "db0851bca1934d45673ee6f5e36ff7d474f6a2e18fbe85afe9717f8de3241bbe",
+      "lines": 157,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/PeriodSaturatedCluster.lean": {
+      "sha256": "6ded7c5546ea3ce305f1ff9cd157c4bc8ebfc30da389d8835f6518aec32be554",
+      "lines": 89,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodSaturatedLimit.lean": {
+      "sha256": "9bc495f2c2f4df21adf488da7c148afb4c350bde06a663c676e1a7118656db16",
+      "lines": 62,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodScale.lean": {
+      "sha256": "a4ff7fede0249a3fdc9e6bc69a1ece5b55efa5f3423036b5111ab61dd2bb3ac2",
+      "lines": 81,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodScaleConfig.lean": {
+      "sha256": "3861ac5d8f260e32ff4b0e6ebf992d5f55f7b39268f6d0b9475f068cb174bfbd",
+      "lines": 88,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodScaleDLR.lean": {
+      "sha256": "fe502509b1b7ddc1050665f56427e8b18543f9c1401492645e23aa3a27faf001",
+      "lines": 66,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodScaleWeights.lean": {
+      "sha256": "b425922726abfc6c8fbba5aa00973a6a439496c2b8c1375cb95d31736030b911",
+      "lines": 83,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/PeriodScaleWindow.lean": {
+      "sha256": "cdec2557046752fb48ffdd3c78fb75ba3415d8fb79703db268913ee129f12a83",
+      "lines": 93,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/PeriodScaledIntensity.lean": {
+      "sha256": "e955c63032ba96255193e44c15b586d143909aa66bdbce800f7ff049e6b26ec2",
+      "lines": 90,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/PeriodScaledLaw.lean": {
+      "sha256": "d3c814a4087630b674bfdd9240a0e5e5221287080bb6052914a7bf3f1830b883",
+      "lines": 93,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/PeriodScaledTests.lean": {
+      "sha256": "7071d5c122893d87023ea93e58af127bebad9cda58433c27d256787f0b0b71d7",
+      "lines": 71,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodScaledVague.lean": {
+      "sha256": "b60c342b803d5f1d877c0b562f12916a9c2543af1672897b312520d790192be7",
+      "lines": 60,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodScaledWeak.lean": {
+      "sha256": "f6d381b73a3be2344b23fe192a8e434d3b39fea628f885ccb1654583902e8b59",
+      "lines": 62,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodSchedule.lean": {
+      "sha256": "a23d0632ac24d52697c7d8d0e11d57fb679aac930420412db8fd3bc8d871bc23",
+      "lines": 52,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodSelectLaw.lean": {
+      "sha256": "abfe51724f6482c18b60c21b51c4aa408c823f988216c9c74247370366b94413",
+      "lines": 86,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodSelectedTests.lean": {
+      "sha256": "24c0851fcf645169e2ef3a42fc9735e1d3141dbec8b58f0cb89cb07f0217e5f2",
+      "lines": 90,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodSeries.lean": {
+      "sha256": "c5165f5844d25e7c4135757f7e67b3b26ca398e5a184cb3ef3df216096df170c",
+      "lines": 87,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodShiftLimit.lean": {
+      "sha256": "2c7d9fde5e60a37d94ea2dd208cf45c1f3fe089f0086796e50f819c98881390f",
+      "lines": 53,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodSimpleAction.lean": {
+      "sha256": "3b38cbc18a1d00898a030e292422756a32db0430a558d301fc754155a8da79c9",
+      "lines": 58,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodSimpleCoordinates.lean": {
+      "sha256": "318f70aad60a8cb2f820f2241dd66b0acdc3f40bf835102f99b128fd253b1f7d",
+      "lines": 92,
+      "axiomPrints": 6
+    },
+    "Pilot/Paper2Full/PeriodSimpleDLR.lean": {
+      "sha256": "16b6b7b83cb1bb2edbca8caa9b9a5592b5bcdc15fb22f206b0867e68d2fce13b",
+      "lines": 42,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodSimpleIntensity.lean": {
+      "sha256": "66f8e4fad428f758ba7c9b7bbf28ce655e7a445a9c69019cddaa0fdaa45e53af",
+      "lines": 130,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/PeriodSimpleLaw.lean": {
+      "sha256": "9e1f4bb0d1844ca83d7437243f9c73f0f6e598c98ab2c0e95a811dd9a97ab482",
+      "lines": 63,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodSimpleSpace.lean": {
+      "sha256": "4e1dd73b30fe97cc294f441fa8f36e6e7db65d11066dcc0680a625e1c7463426",
+      "lines": 133,
+      "axiomPrints": 11
+    },
+    "Pilot/Paper2Full/PeriodSimpleVersion.lean": {
+      "sha256": "af7dcbe14f765b0d66eb06bb46916dad225e650e90ac4d0d24b78345662a5bed",
+      "lines": 55,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodSingleLimit.lean": {
+      "sha256": "a9fd237622cff57fd84a36f3c27ce0887ddbf849306cc5aa7f676ad1651468f7",
+      "lines": 123,
+      "axiomPrints": 6
+    },
+    "Pilot/Paper2Full/PeriodSlotAtoms.lean": {
+      "sha256": "9fe29640239e9f60c0ba756b3f1314621778c6c1ced51d6d61c1dbbe7b83cdf6",
+      "lines": 42,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodSplit.lean": {
+      "sha256": "28c826cf98c1d9bd717b7a9a3762ebca009f6fdf07ac58c21780ed7e706684d7",
+      "lines": 80,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodStationary.lean": {
+      "sha256": "1718f676fb27c204854ce3a0bdb1a30480acbd8208ae3bf3f27f32919140d7e8",
+      "lines": 124,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/PeriodStationaryCoordinates.lean": {
+      "sha256": "745826a70d7420738445226a2adf8d8d780e6a9c590423e6fe8c44e39342d928",
+      "lines": 65,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodStationaryExtreme.lean": {
+      "sha256": "8140cac490aea166de0778c847c8020b5d3e86947090f5be6a08e487466615a6",
+      "lines": 51,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodStationaryRaw.lean": {
+      "sha256": "f1d0858ea38e5ee7e92cadc638475afe72e8bec207e2925998766589fd622fdd",
+      "lines": 45,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodTemplate.lean": {
+      "sha256": "e42564c99f34cb9c7a3a96049bcb4dd2f1ada072dd435ffaf1ec4e37853711d7",
+      "lines": 68,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/PeriodTestIntegrable.lean": {
+      "sha256": "42905a22d8b1cdbc2f3f008d47dd1309689f8796440f008845b7aa1f0270fea4",
+      "lines": 32,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodTolerance.lean": {
+      "sha256": "ff061e642a10978d451ac8c0a5b05f0ced1dc512845cc19a05fbebb5b51723eb",
+      "lines": 62,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodTranslationLocal.lean": {
+      "sha256": "4ea6aa74bb500040b3f25d6aac37e5991fbbf3a32695f836d3fdd36a49db8b4e",
+      "lines": 28,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodTuple.lean": {
+      "sha256": "63372c411cb9eea7a6b5a2549c51b92f23f6bb8c30994000cc9dc79356321e80",
+      "lines": 69,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodTupleLaw.lean": {
+      "sha256": "ee7e2b4e442b4da5dcd9f1b9f2a1f3ea19042d23206c52138ee5f1ef443bf98f",
+      "lines": 130,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/PeriodUniform.lean": {
+      "sha256": "fefb018d1d91bbb24afa9a545a1a4ba52efd9db778a280a39a7243c3cf4159cb",
+      "lines": 133,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/PeriodUniformPhase.lean": {
+      "sha256": "00b49dbdcf5c6bf911410b357e26f64709f46e32608680ced6d151143ab6a61f",
+      "lines": 113,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodUnitAtoms.lean": {
+      "sha256": "a14e13a27b0523e9add61903f3fbd9144bdd901254a8bd8f0bf1f4284ce25e79",
+      "lines": 56,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/PeriodUnitTest.lean": {
+      "sha256": "e8bcfdb1f53f8f7ff04cbea5faf0b3ed9979ca4dc97d5a9bf641c489fd0694d7",
+      "lines": 35,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodUniversal.lean": {
+      "sha256": "152658b7ed78e4c63a1a573bf2a5c168832cddd108b54159fd5a001a276a10ec",
+      "lines": 96,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/PeriodUntruncate.lean": {
+      "sha256": "4d1e9e689730a865bb7016db78100719ebdb1c923c66f36a034337523b6048cf",
+      "lines": 47,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodVagueLimit.lean": {
+      "sha256": "2bbb6fa51fdc31b202a1e03b132ac93966356a94af91250dd43ed24d3d559efc",
+      "lines": 52,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodWeakCluster.lean": {
+      "sha256": "f60351748dfd3fb12661f4a6b07ec194372f745d968d85663fc7a63c1fb66e91",
+      "lines": 62,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/PeriodWeakSelection.lean": {
+      "sha256": "ffbfb614b1f161647fa5ceffa1c75e27473a49bdee7661360ef69e9ad787d024",
+      "lines": 133,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/Perron.lean": {
+      "sha256": "53c8545ffbf3acc274e5ce672bbb847143a22b57a518710664e135a137b3ca5a",
+      "lines": 186,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper2Full/PoissonCountRatio.lean": {
+      "sha256": "4e7a1534c36306841d424a291076e99c3348829f5cf82cc17afc4b908dd7cb2d",
+      "lines": 56,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/PoissonWindows.lean": {
+      "sha256": "4b14d089caf1dd6ab468006b3551f3ec83e2d3cd7e9c78fc02b1a56d42da9475",
+      "lines": 80,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/PositiveEnergy.lean": {
+      "sha256": "de5bd4605432d392383e587e4bc1ae988e4cf96e206064e8f8fdc3b0eca0d6f8",
+      "lines": 58,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/RadialAllTests.lean": {
+      "sha256": "66aa70e7db448640c6686b505a3d283e0e5634f4249840aaea13d918fd1c7cd7",
+      "lines": 44,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialAngular.lean": {
+      "sha256": "5d097a8b44a0b28a81ba36f3c47c043bf1645e079417f56752e80862e076425d",
+      "lines": 90,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialAssignments.lean": {
+      "sha256": "6cb8e4396174334d952091cba2b32ba8993969523853c76f5f9eeea45f716c9e",
+      "lines": 51,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/RadialAveraged.lean": {
+      "sha256": "38246c5ba1b6809a3746b832590d7535370b16f8caebcad7e7c40adb0ef32c28",
+      "lines": 63,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialBallPressure.lean": {
+      "sha256": "83d0fdd4ce26d3d93e4a310e3ba34bf644b3fb2867de6d9dccb6a1a61077db20",
+      "lines": 47,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialBoundary.lean": {
+      "sha256": "248bffd2ca07f2674dc9eafe01a9d1412e1604009043cae3c9dac3320e0beadc",
+      "lines": 54,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialBoxInsert.lean": {
+      "sha256": "ffbfb2403e0e3003bc0da07fb45af38e49f896fc580ee4cdb24a60d93a7acab7",
+      "lines": 75,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialCapError.lean": {
+      "sha256": "7c64b0b1fde0752c768901f0bf910e7cdf677edf5ea5a49cf241d5798eb0f459",
+      "lines": 87,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/RadialCapTest.lean": {
+      "sha256": "bd051b049b864fc4e7a99f367dbd3608e99dd596712f60be9a9620b2b1673153",
+      "lines": 83,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/RadialCollision.lean": {
+      "sha256": "6366c6e779a83c00005b2907ac19a2b01c2222b627a83533845f2095487b60cf",
+      "lines": 103,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/RadialCompactMoment.lean": {
+      "sha256": "1773bd84245f2774041951b4a1b88b2a4d64d2a459c6935c20578890018a0e61",
+      "lines": 60,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialConsequences.lean": {
+      "sha256": "103044b9b265bbe0f3cd4b78199e0f3f70b840f8e2ce213c61ac7f6ccce93918",
+      "lines": 64,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialConverge.lean": {
+      "sha256": "e9a87c8071202a5acc68e7b9e814c1a677b043df89b182922d69d26dcbc32187",
+      "lines": 44,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialCorePenalty.lean": {
+      "sha256": "af66c6886dc0b810acc73a28fe53e2497d3bb6bf4f31affd1d7db0e9c72e9e07",
+      "lines": 37,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialCount.lean": {
+      "sha256": "dccc67b3e819e4d59af904f2d3e3c77055484d6e54c760881853c954fcdedb68",
+      "lines": 58,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialCountCutoffs.lean": {
+      "sha256": "f8e10e9b4c6fd97d69552f0c3be5affb699b8ccecc10897c5f3940680623a624",
+      "lines": 65,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialCounting.lean": {
+      "sha256": "907843ed70aa1a4fb7c4471d527bc20a8d69d9b0b53b0fb08c89a0894e0788a5",
+      "lines": 49,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialCover.lean": {
+      "sha256": "a26056b25669e4aeba8f6b15238e30394d9d00fd93a9b78adb1a12e30114eb90",
+      "lines": 80,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/RadialCutoffComparison.lean": {
+      "sha256": "f936173e0a9e03bae9ec4225ac4e24c6dd36243beb09fd43fb06dd40be3b5d15",
+      "lines": 100,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialDLRClosed.lean": {
+      "sha256": "6f017753f19c1ec0767f851477b09f653ebbf09942f48493c647cd32a08a9de1",
+      "lines": 59,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialDLRInsertion.lean": {
+      "sha256": "c325f7cbf5635669fd1e2f7e042e46ca010b28c3f71105cd3b497f2b002bb483",
+      "lines": 52,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialDLRLimit.lean": {
+      "sha256": "c81016f54d98f099f9eba503f4eed54982fb3c3fedf8782e2c7d9594d1450077",
+      "lines": 45,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialDecay.lean": {
+      "sha256": "ae734ec13c7c3f245e21a0e306a140ab682f3c0a92386f913f7a91caf87648da",
+      "lines": 45,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialDensity.lean": {
+      "sha256": "563cfd31619bcb11fb03eebecd693e8be7cdaeb2fe1b3c55e60bbd1c592d2489",
+      "lines": 59,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialDeterminingTests.lean": {
+      "sha256": "ae5a01dc0422d62dcadb970c8184086b14cff222c92f5f3d18e47405a9f6236f",
+      "lines": 59,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialEmptyNormalize.lean": {
+      "sha256": "6aafc9ad80413c9726d911302c2cf3f9ff431339ff4dcc753d3c9ee6055c2728",
+      "lines": 42,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialErgodicChoice.lean": {
+      "sha256": "248b584a082dffdda7d5169acd5172bb6947f94d21701b0666d92158c00fa879",
+      "lines": 55,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialErgodicWitness.lean": {
+      "sha256": "860909704afd20df29cc075e1678aeb511f1807d5da778635bd1a45e19f2b2c5",
+      "lines": 51,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialExpectation.lean": {
+      "sha256": "c6758808f16ff36b26ff389f5f7c5f1646ba8eb14b5fb6b9611a2cb8f45358b3",
+      "lines": 62,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialExpectationCompact.lean": {
+      "sha256": "b57e302098025129e3a5f1c0b370447be02f772d5ea223286daadfc8e4ee422f",
+      "lines": 68,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialExteriorApprox.lean": {
+      "sha256": "d382779b02f46149b202233ccc4881ff1b1f85f5ac36f1fb98c17149247adc42",
+      "lines": 98,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialExteriorCondition.lean": {
+      "sha256": "66e86be13f90f8aace359ea8f904fac13a64c5acb400ccf1f8f79b5fdf667c6c",
+      "lines": 51,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialExteriorEvent.lean": {
+      "sha256": "8634a786ff8f72490ed0fa28fa156f711ae356b99e1f5a74f362ded2b8e78c4f",
+      "lines": 77,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialExteriorSum.lean": {
+      "sha256": "baa52b38de63bfbb041257b4fe33bcd355636725c6c99c6c6b0568ae56d36fee",
+      "lines": 97,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/RadialExtract.lean": {
+      "sha256": "eb6671849307a671bcf0f29658dd1608aa68c7b78fd495cd9e1751835134b049",
+      "lines": 40,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialExtremeSelection.lean": {
+      "sha256": "7b03dd99325985002b0dcf980c2b3a71ff7a510a8cf1eebcb2683099363c52f2",
+      "lines": 85,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialFamilyCompact.lean": {
+      "sha256": "cc53c8156011742001f10c4598d7d66a1b034d0b6e9b9283fee449f3f17255aa",
+      "lines": 54,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialFiniteWindow.lean": {
+      "sha256": "8877aed01f6e19da9f95ab68474ba4623b105c90120f0a05893b54d46faf2041",
+      "lines": 56,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/RadialFirstTest.lean": {
+      "sha256": "d81ab4caf50970cd6944c10155d286c36e184f8946cbe4f9cbbf52c2c2803e1b",
+      "lines": 73,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/RadialForbidden.lean": {
+      "sha256": "6e57965094938b0268782b1fd89ba8e80e8bcf8fe2348a85bf98becb710d62e3",
+      "lines": 62,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialFourth.lean": {
+      "sha256": "d6cf08a60884ece4a1689d811f22e0dda622ea3efd817ccb2de15b9ed2dc527c",
+      "lines": 84,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialGNZLaw.lean": {
+      "sha256": "09cde3f111b95674713205ca1a643ac6cab52c045d0e879980e081ec6bd4dc87",
+      "lines": 47,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialGibbsLimit.lean": {
+      "sha256": "c3c1a3c9a35d05853a05c706f205d59fadc113cc9a4dbc8dcdf4988c8e65cb2b",
+      "lines": 79,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialGibbsUpdate.lean": {
+      "sha256": "5bf4754a6e69899486c625e45bb994f0d4b832f064e758981aad72a2d1c847d4",
+      "lines": 61,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialInfiniteUpdate.lean": {
+      "sha256": "3b16f0fe22e21286290aa65c24b4e07c62e4b05db40d93126d4332455cc0e6a3",
+      "lines": 44,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialInfinity.lean": {
+      "sha256": "ad26edbf76eea7f2f14a848f67b1a2541405ff8670c792d3d32739f05f779f45",
+      "lines": 69,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialInsertionBounds.lean": {
+      "sha256": "13b72d366676524eb0a4a2a9b05bcc13be3c78e430c2097e0a9d5e490202ff92",
+      "lines": 107,
+      "axiomPrints": 6
+    },
+    "Pilot/Paper2Full/RadialInsertionContinuity.lean": {
+      "sha256": "3feca49e313dc551e12215b5576310405468993dd49ca9cf244f5577b313e9da",
+      "lines": 74,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/RadialInterior.lean": {
+      "sha256": "096184d938ec498ee52e168b6de34f2b127588634971cf9d94080119d5a54f43",
+      "lines": 62,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/RadialInvariant.lean": {
+      "sha256": "e669f9ae68ed93cb7cd95c3d7759e40f1bd6b3e073d12a78e7fb3aeffea7dc99",
+      "lines": 45,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialInvariantSplit.lean": {
+      "sha256": "bfa342fddcb281ddbbbb6d26fbaeb04fd5a56a34ba0c789b4707560dca4eb8c8",
+      "lines": 95,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper2Full/RadialInvariantUpdate.lean": {
+      "sha256": "05413549597888a033d08969bd02947b4427881f486653b0a2c4589de2c51a5a",
+      "lines": 35,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialJanossy.lean": {
+      "sha256": "8e4bc7efccaccd36ad950f5040ed8660423ce847bed7880df3da6d4d384c73a1",
+      "lines": 72,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/RadialJanossyIntegrals.lean": {
+      "sha256": "4fc4ba113f71ada200479761bab7d5fc7ff47f4747cdb9050c3e3af37a45d13f",
+      "lines": 43,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialJanossyUnique.lean": {
+      "sha256": "a5cbd8f031e31f572b6c0b975ab29b2fcb079863f2814e6d121b888b0b066d96",
+      "lines": 57,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialLawCoordinates.lean": {
+      "sha256": "b4479222bbde6b4591f26fba1f4597c5dccec1a1aea427f2c9b12e0a4e593f77",
+      "lines": 72,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialLimitControl.lean": {
+      "sha256": "1c8a99a004f10f794d9ab3931ac8295a7850b437c9ac3d973d5fc265a2b80655",
+      "lines": 36,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialLimitCount.lean": {
+      "sha256": "1f0a16b6034969997dc39345f20d26cd1e908975d71c3d6f430299a685cb3b1e",
+      "lines": 59,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialListedLaw.lean": {
+      "sha256": "84ed52db1d4bf9243b2bcde1a15a73f2ee853e961aff0dc5c70f01d71030bd95",
+      "lines": 57,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialLocalCount.lean": {
+      "sha256": "dac07370a16acec345ac1b42454374bc5e4a7a02d4764137a671579175563726",
+      "lines": 67,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/RadialLocalField.lean": {
+      "sha256": "7650bb9a3a9ccad808b4da8994931a18ecefd750f1152c6a3533edfaadb58a14",
+      "lines": 85,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/RadialLower.lean": {
+      "sha256": "3b802847a0beee82dae172959d99a4618b9edab98d64a1a9d68dc18827794612",
+      "lines": 46,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialMarkedEquality.lean": {
+      "sha256": "453c44d68f5c9530f508e56851487751cbe91c68d272b847c7148a8d2db874c8",
+      "lines": 74,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialMarkedLaws.lean": {
+      "sha256": "64b3704fa506986815f9d792f20ca056b17c0296b93802b30e44194c7367dc35",
+      "lines": 75,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/RadialMass.lean": {
+      "sha256": "a0ff5618b36969b87c6facda948aabd72e94ac12a89d46754a4cf09e654993dd",
+      "lines": 67,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/RadialMassLimit.lean": {
+      "sha256": "4e385ea6a5be875446cfcd4184beb5d9b91c54bc76ad557b018a105e80aaab65",
+      "lines": 62,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialObservedBound.lean": {
+      "sha256": "caf1314d0bee29c91d7b31ea5a838412ed3925e368b4f5101012133122379dcf",
+      "lines": 80,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialObservedGNZ.lean": {
+      "sha256": "378ce4f9a6364cd450ff11db7a3db1228c474ffbdfaff7e24547793a94e8a1a3",
+      "lines": 82,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialObservedSlots.lean": {
+      "sha256": "1b9fdc3d172fcfe6648767205b25dda508978fec843fa2a9116f4883cc5b6f86",
+      "lines": 90,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/RadialOriginAverage.lean": {
+      "sha256": "5073c49a4080bdd3bb6e9085de63234c61203af469e94b8ad76c86976edc833d",
+      "lines": 73,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialOriginMass.lean": {
+      "sha256": "07c8d72ea63c5a031a485b0ad2d6b433e5d1f6a8c1798e3b1208bf265b6ea3b2",
+      "lines": 76,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialPairEvent.lean": {
+      "sha256": "879abb738ee5a6423719d2dca4c84785149460075067745e6d82ccd8747e8187",
+      "lines": 83,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialPairTest.lean": {
+      "sha256": "6bca36b821752f0aa406b7d3c1cc43cce170767c00c3f1b26abdcdbcdf69b43f",
+      "lines": 71,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialPartition.lean": {
+      "sha256": "1cbd86a8465065861fb2b7f8fa7d8ea45ba60f113683a3bebd4808275bab7c10",
+      "lines": 59,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialPhase.lean": {
+      "sha256": "ee272dc437192258c83ebb7c5b5bdda2d0b7575b49f7d26612391ef90a8d44fe",
+      "lines": 63,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialPotential.lean": {
+      "sha256": "2d04ae3f5a61a1bd50c375a9e39d1c0872e82fd6ef500bd6d6d872ae03aaad0d",
+      "lines": 57,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialPressure.lean": {
+      "sha256": "ce9cd4c0250ed8f79fd549464248384ff876d5ff8dfca2f6c2c48a3be3ab2664",
+      "lines": 48,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialProfile.lean": {
+      "sha256": "2add42db4a4b29e9690c8803f07354caea3d75f9545c879b5fb892626c8ebd6f",
+      "lines": 87,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialProposalLimit.lean": {
+      "sha256": "2db602b1943296d0ec81e5566a6030ca77a31d48933ff6d204cf193546c5c4fe",
+      "lines": 100,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/RadialRateIntensity.lean": {
+      "sha256": "818878e4a1bf34897a2498540c625c1db19cab3cd992159ce43177dbd03ffc53",
+      "lines": 98,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/RadialRateLimit.lean": {
+      "sha256": "5f5a7f8f6bc17e124d14f47b3a81e3a7db26e87d6eb6d58ae88fbeb926c67e77",
+      "lines": 37,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialRawWindow.lean": {
+      "sha256": "468dea58f324a6d72f3376ea80163c2a9f094c2f46bb69d963c2df573a317f5b",
+      "lines": 68,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialRead.lean": {
+      "sha256": "275de43d4b9f148b456a252dfea47c38f9a28f03a4335aa2ef9a88d749c29bd5",
+      "lines": 83,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/RadialResampling.lean": {
+      "sha256": "929b576248891f8329874720a444c92ec5b56091a34b19d9606fe65356a016e1",
+      "lines": 51,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialSectorExpansion.lean": {
+      "sha256": "a75a970e95aecddd9217bae4a805340becd792a1408e693283e4f472b468bf8d",
+      "lines": 106,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialSelection.lean": {
+      "sha256": "66463dbcbbe7ebd23880485f67fd502015253b36339c8be89328e22082acbbcd",
+      "lines": 45,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialSequence.lean": {
+      "sha256": "a42e0f86b1e409ca3da4a1cf4827223c1fc9c240fcf11a95c1fd49a18399512c",
+      "lines": 34,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialShift.lean": {
+      "sha256": "9425da101cf9f8919d831a8c3fec09822269e5e8478715876b176ab8ddfb4230",
+      "lines": 66,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialShiftInsert.lean": {
+      "sha256": "acf865f3bd7305185dd0e8563f6ac0dca9d4210137fa42e61c18d6941fabe7d1",
+      "lines": 63,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialShiftReference.lean": {
+      "sha256": "e8568365174dd8fb3843ba6a18c788c0bcd58a6d6a51f0bce028f482c792ff5a",
+      "lines": 68,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialSlotInteger.lean": {
+      "sha256": "5f4078e782d3de790a7c550c0526395de6e637d1bfdbf76abaaf9668890efe32",
+      "lines": 43,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialSlots.lean": {
+      "sha256": "28f3db0a86a6ad74db5e2ccb3af3d0aaa513024a4dac69c147f4ee2ca13e7244",
+      "lines": 77,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/RadialSmall.lean": {
+      "sha256": "4bb3128298320fd1c79da1b55e4d2a659013a3e267a5ced1802605e6817f8c41",
+      "lines": 58,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialSorted.lean": {
+      "sha256": "974031f5120545287942684003ad3f9a172295a1daf487d7648c2509b8280dbd",
+      "lines": 65,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialSpatialMeasures.lean": {
+      "sha256": "f64f9f3e55cf3472298248d75926e6d13c160208d962723406da25183f6c86e9",
+      "lines": 89,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/RadialStationary.lean": {
+      "sha256": "30ef90786beef6fb5a6ace663a69a4e4a159b5ae4ddf9614bdc7626938a2b887",
+      "lines": 66,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialStationaryClass.lean": {
+      "sha256": "6bd4c28e20e5a97c34398524f7f5824f233c411d72fd636db368857cd017336a",
+      "lines": 33,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialStationaryDLR.lean": {
+      "sha256": "cf97db63fc46f216d12941009b1b066484f47712a953bf4dbe91f97f5b1e0dd3",
+      "lines": 65,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialStationaryPass.lean": {
+      "sha256": "466d9bbc5019ab4c59be92f5ab35e1e2d944b45d8e8e4e24771478283ae481e6",
+      "lines": 33,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialTemplate.lean": {
+      "sha256": "531972aa4a692342c082471eea51c0a9e21d7b9a18c5a12fbf91b6c8f9eb37e9",
+      "lines": 66,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialTietze.lean": {
+      "sha256": "6a751f4e49e5e95d0c7cbb056c2f16d43d9f0f6ede71f36ddd2d07b5ca8626df",
+      "lines": 55,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialTrialBoxes.lean": {
+      "sha256": "3e32123fcd48bca9f400d1017f42068b9762a56a5449af79ad3d62720d3ca26a",
+      "lines": 65,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialUniformBounds.lean": {
+      "sha256": "5b96102648e5e7057f877495bfc6651b6e77a9c7b8507b0edbc78e43a1ed518f",
+      "lines": 81,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialUpperDensity.lean": {
+      "sha256": "4c48339e7a4da5b1ceb77373ddc5c3867b691b69a3ba4f6fb24da5e6cb05a876",
+      "lines": 67,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialVague.lean": {
+      "sha256": "eb0591e1fc855bc0fde74ec5acb18577d36d634d1c70482d2f4f4f1c22fe2bb6",
+      "lines": 75,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/RadialVagueLimit.lean": {
+      "sha256": "c46abb69edf2b5a219749a81b6813d249782ed2915e13850a7210373de364d3d",
+      "lines": 57,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialVagueSelection.lean": {
+      "sha256": "13fe778541e26a5fe3de998ddd68de2375ccfd157db91c539f3a630051a70f3c",
+      "lines": 50,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RadialVanishingGNZ.lean": {
+      "sha256": "5017b81374d8b48b40d9f6a608059383b6daf65bd76846655d487083936ebac5",
+      "lines": 51,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialView.lean": {
+      "sha256": "57dd417af7828ed92c2d88dfa00520abec98e923069d798b643b6b597a05b970",
+      "lines": 77,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialVolume.lean": {
+      "sha256": "f1b28fe182a95da2acec72d39db38a54703e1db698ff757fd288adc2bb4013cb",
+      "lines": 54,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/RadialWeakCompact.lean": {
+      "sha256": "8f16e09eda8a03fb43cdccde50218a3d80e8354fc81eb020c166886ecfd7f240",
+      "lines": 60,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialWeightedPass.lean": {
+      "sha256": "e783e8dc18c3f36e7c88cde3feb9e70de2f663b4d8fd12b4b64afdde4e703676",
+      "lines": 70,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RadialWindow.lean": {
+      "sha256": "e61d4d99c2aa19e24f09ece73b9c224753920a601271fc88d9da6d693b0e41d1",
+      "lines": 49,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/RadialWindowContinuous.lean": {
+      "sha256": "8caeabb77acaa716f74463abad9f7b403d5f504e14896b14d968abf509d21e88",
+      "lines": 61,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RandomIntegral.lean": {
+      "sha256": "9d4448e7d67c2f37273485b0cdbdd9540100f9ca89b556fd47f76a50da77b7c0",
+      "lines": 69,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RareCluster.lean": {
+      "sha256": "3bc8926350fc8b6fc196e0ae3f9ec6e7850b20d0d7f6a2025a1099bee03f53c5",
+      "lines": 191,
+      "axiomPrints": 17
+    },
+    "Pilot/Paper2Full/RareClusterApprox.lean": {
+      "sha256": "ae1e4de3f924ca816d79f5f4ff6014a8fa1373ca309a923d02c561b6db2d38a3",
+      "lines": 97,
+      "axiomPrints": 6
+    },
+    "Pilot/Paper2Full/RareClusterConditional.lean": {
+      "sha256": "7a48ffc51cb3e3fe805c2345349b1d889eb35fa53b073a1206c6ffd612e8bb17",
+      "lines": 77,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RareClusterDependence.lean": {
+      "sha256": "ee7da642f83da001b8df61105d5ba0583447c84c5c85dbb91a1c3f0bc4d2bcff",
+      "lines": 116,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper2Full/RareClusterEvents.lean": {
+      "sha256": "d50c8f8cf51754cbb8c7473887dfb1eb84cc093c8179fc7e50b5b1c2234f8b48",
+      "lines": 75,
+      "axiomPrints": 6
+    },
+    "Pilot/Paper2Full/RareClusterExact.lean": {
+      "sha256": "e928f523bfba80c5f2b2f1052d8ca9d7c8ff7ba32b6dd05393400bc1b792d601",
+      "lines": 62,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RareClusterIndependence.lean": {
+      "sha256": "9653d4b56fbe6e541b684980f9f384a588ca10935bdadbf6ae2976fdd67757bf",
+      "lines": 127,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper2Full/RareClusterLocal.lean": {
+      "sha256": "13447fc859aab52ede5dcd10ba80a9758193174a98ac3373ae7f8fd7b271c7b8",
+      "lines": 108,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/RareClusterMixing.lean": {
+      "sha256": "9e558f690b7f820c2434200c969e5a79f15209b7759d4d2a82eea4561f4648c2",
+      "lines": 101,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/RareClusterPair.lean": {
+      "sha256": "e0b803491601cbf40c77fce9b3dc6f8a65326cfc0ad8abe7c77d000905c1420f",
+      "lines": 159,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/RareClusterPoisson.lean": {
+      "sha256": "d3f34cb72473529742b9105a7a35eefbb17bda7e893fde4c7c329b383391045f",
+      "lines": 112,
+      "axiomPrints": 10
+    },
+    "Pilot/Paper2Full/RareClusterSymmetry.lean": {
+      "sha256": "ae9084604c9f40b20b5689913e43d7b0d4f0583a4f62d1798023c2901af1128d",
+      "lines": 167,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper2Full/RareClusterTarget.lean": {
+      "sha256": "2c23a6b3bff406bf909ffe074fe7114f4adade3b75f54c4c85184459421db648",
+      "lines": 184,
+      "axiomPrints": 11
+    },
+    "Pilot/Paper2Full/RareClusterTranslation.lean": {
+      "sha256": "3a47ab46d3352f5f9323a29d69f57565ebe8ebc55e892ba7e7f139844dc9cc11",
+      "lines": 115,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper2Full/RareClusterWindows.lean": {
+      "sha256": "0923b9d3f6929cb9009fa41c27d43842c02ac04a8d4624353adc912a39fad8d6",
+      "lines": 88,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/RareEntropy.lean": {
+      "sha256": "4f8d0d0bf2a2cd4efb97bda6f641cd0d9496d557b09f3238fc6f39d917654dd8",
+      "lines": 114,
+      "axiomPrints": 6
+    },
+    "Pilot/Paper2Full/RareLimit.lean": {
+      "sha256": "b35165e26fc74963f15b66baccb9ea4fe3a52418a4809fd2a5edca1a1210864e",
+      "lines": 81,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/RareSmall.lean": {
+      "sha256": "0695da530a69978f42ea154ce5386039eb22d8aaf7f51ca2438ef8b41e0656ba",
+      "lines": 77,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/RateReal.lean": {
+      "sha256": "2ca0b8406630667e08500f28ba6b9b851f5c58ff7fba49b975252e7952c51c93",
+      "lines": 71,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/RealPotential.lean": {
+      "sha256": "db5185f75fb514c99b42b8cd843b79d0a790aad4541aaa6bbf112785cceec4d1",
+      "lines": 54,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/RepulsiveRealization.lean": {
+      "sha256": "f7983d2067dfb1106df5492d546abfeefbb99b1b498c28a7ef54bbeb1b7b62f2",
+      "lines": 207,
+      "axiomPrints": 10
+    },
+    "Pilot/Paper2Full/SaturationCells.lean": {
+      "sha256": "3d058fa74e50da6370f2c89c6b9f9332108ecafc962978712ff6e68aea432bed",
+      "lines": 148,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper2Full/SaturationContinuity.lean": {
+      "sha256": "ac31258ffb79b46d43e5c8b720787117e3d6381c21eb58779bcf1b4676e05481",
+      "lines": 78,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/SaturationDensity.lean": {
+      "sha256": "30b5062e2277aebec297f324239806784223b53c47e9f904f39f6c676017e891",
+      "lines": 111,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper2Full/SaturationExpectation.lean": {
+      "sha256": "cbe1be3ce55a0d4079f2ea9d4210a0a195b2e5002e889a404b8729c167b63975",
+      "lines": 85,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/SaturationExtrema.lean": {
+      "sha256": "14d901ec75ccf6434293ed6fee88d09227fa421efbf1a7f906cbdf4a740fc991",
+      "lines": 118,
+      "axiomPrints": 6
+    },
+    "Pilot/Paper2Full/SaturationFactorial.lean": {
+      "sha256": "5e8f30618c7a0783c71ca38da3d004bddee1ab56493949119567f932587e785e",
+      "lines": 31,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/SaturationLimits.lean": {
+      "sha256": "1dbcba20366ca10a464b564f119fa543af92834c1c3428be43cb84ee71ae1833",
+      "lines": 52,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/SaturationLocal.lean": {
+      "sha256": "15000362ed80c6b3c4f28cb664af9141a39070078831690ec8cb3f0199eea51e",
+      "lines": 84,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/SaturationMean.lean": {
+      "sha256": "01db44cc1fa35400644bd36adc444ed16eebf1a3fb60d1f8c2fd7c4218ba4c1d",
+      "lines": 90,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/SaturationMissing.lean": {
+      "sha256": "90e9921fce0ae0a77d5713b4cf060a30c64b0ae1d5cc155989f2a5260752d0d5",
+      "lines": 122,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/SaturationOrbit.lean": {
+      "sha256": "ceb5a36c4a3a85c6461e7a9b223eca372b6924d7c8d0c865254d853438e55512",
+      "lines": 92,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/SaturationPacking.lean": {
+      "sha256": "2110cc2753696a54991f888b5eb06427c0a85507635bb4e449606b3083d8cdb8",
+      "lines": 73,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/SaturationPhase.lean": {
+      "sha256": "b73c8db98eb31fbe034c0711bf51203c0bc4bf9f94f0a09f4103600cd8018209",
+      "lines": 74,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/SaturationProbe.lean": {
+      "sha256": "8967cc32a6568db0f566a124e669ab56b2ae4250ffcff25df57e13b6582c89b2",
+      "lines": 181,
+      "axiomPrints": 13
+    },
+    "Pilot/Paper2Full/SaturationProjection.lean": {
+      "sha256": "627b3058566128191e0ce5c727e1d859767a7264b8659a4952a1570a36e57fd4",
+      "lines": 125,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper2Full/SaturationRange.lean": {
+      "sha256": "50a6f6934408eca048212b1d6deee1ff2b41ea1b04ac70cf2cb24fe073924e3d",
+      "lines": 142,
+      "axiomPrints": 6
+    },
+    "Pilot/Paper2Full/SaturationStationary.lean": {
+      "sha256": "07d0996b01681feafc25a7e9e7e43f86b3645afe9f589ca02b1551199a6c634a",
+      "lines": 121,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/SaturationSupport.lean": {
+      "sha256": "e78f55267f924e1d6ce248062816ae80d7ab583292b1e267d3c1e6474023259f",
+      "lines": 105,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/SaturationTranslate.lean": {
+      "sha256": "05a98f64ecacb1857054660501ecb3b0e026814dab051034c23214e3eb50f478",
+      "lines": 79,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/SaturationViews.lean": {
+      "sha256": "579266f5b6c0a7615d12dd347159256e1c490a6a9a175c5e7832ef7371d31eab",
+      "lines": 84,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/ShotField.lean": {
+      "sha256": "01c7ae8bbd5946ff6da6696f1a22b67baae20a77a358a0453c4b95ad37b3615c",
+      "lines": 97,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper2Full/ShotProduct.lean": {
+      "sha256": "fe21fd253e086f00be47eefe86badfeeb5196e27567e5a46829eb5ea350c8229",
+      "lines": 115,
+      "axiomPrints": 6
+    },
+    "Pilot/Paper2Full/SpecificInfimum.lean": {
+      "sha256": "0141a1ab96a129042cd03ccde30730d448d9610feab764a5d3aabf705bfd155d",
+      "lines": 50,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/SpecificPositive.lean": {
+      "sha256": "97bba803edf62ff7006e3a6712d22d6e2ad56a74d4a498591e4575887768ac6b",
+      "lines": 22,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/SumMeasures.lean": {
+      "sha256": "3928abf5c9e8fc6aeeda2c3124ae83058b664d5127c67f18f0c58f966b04f41c",
+      "lines": 83,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper2Full/Superposition.lean": {
+      "sha256": "e6f59f147dce4657750c9d8f55fa1c8b3ab5c3d910d73a21b0f48b4ae35931ea",
+      "lines": 101,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/TargetDivergence.lean": {
+      "sha256": "d702e87ca0fc64ff5a7aca43fd4037423cb05ba328416183f31e1cbd04b7c1cd",
+      "lines": 60,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/TargetKernel.lean": {
+      "sha256": "f70d6e95e0e053cd9da531531b3291dedf7485b079af4f97b491c5212e8a206c",
+      "lines": 234,
+      "axiomPrints": 23
+    },
+    "Pilot/Paper2Full/TestProduct.lean": {
+      "sha256": "fff043fff3aaf66176fbf994c98da26bfec1054bc1340d40e458d3d6dd89ac20",
+      "lines": 68,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper2Full/TiltReal.lean": {
+      "sha256": "9ac070d612258c5e1bde6e37ff252d417d1c38cdc64fbd3aacf15b94cf28a332",
+      "lines": 99,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/Transfer.lean": {
+      "sha256": "8b5e06511246c946fa18f2d514e6cbb17873b0d09daaceadcb6667bf74001424",
+      "lines": 84,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/VagueCost.lean": {
+      "sha256": "bed9dc72c40ad8e1c0af592154d48ae3a38ccc26a1fec191ffd74b516c975cf5",
+      "lines": 38,
+      "axiomPrints": 1
+    },
+    "Pilot/Paper2Full/VagueLaw.lean": {
+      "sha256": "5376c4cfa1f62342712cb46c9c090d1796075455dc2dcd664e784b50e308ca99",
+      "lines": 75,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/VagueTests.lean": {
+      "sha256": "ab56d0832aec3f4367a3642654468cd2175146c513983ec9ae21618b58bcd406",
+      "lines": 42,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/VoidCode.lean": {
+      "sha256": "27fde7fee52be22c0655119a4ccf6d1920651dcc8271067e040b8cf046710959",
+      "lines": 76,
+      "axiomPrints": 6
+    },
+    "Pilot/Paper2Full/VoidTransfer.lean": {
+      "sha256": "28bb4c7883b352f64eac96be6658f2e383353c6f2a7dab53b47785d30905aa5b",
+      "lines": 65,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/WeightedRate.lean": {
+      "sha256": "da5e67db7617e70adfa260ebfdc06c586ab0341593436a8c9171f468ae4ea878",
+      "lines": 85,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/WindowAverage.lean": {
+      "sha256": "0e6a1de2fbc1339fe1d1d27c3446ccafe9b083e2322875d8d8f60d27432ed082",
+      "lines": 51,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/WindowBatch.lean": {
+      "sha256": "ad77f8b2e462c6f5b88c7dad547711412ce7424a400962b03f38e0b5a5d23c42",
+      "lines": 51,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/WindowCampbell.lean": {
+      "sha256": "47601e8dec49b9fd934d2bd4fcfe76c8718219caf3db20eb056e3df407a23eae",
+      "lines": 81,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/WindowCost.lean": {
+      "sha256": "04f62e51d7c961e32c2318064acde4efc8167bab0b3ae56178fa190af1d042db",
+      "lines": 57,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/WindowEntropy.lean": {
+      "sha256": "e1aeea9a505b5ee6cdfec83db15dfb58255ba4196beef24496f29c32012056df",
+      "lines": 141,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper2Full/WindowFill.lean": {
+      "sha256": "2b8d25e08f54618319ce7af95e82479b567f531e0821f2b0e46526740ebfad27",
+      "lines": 51,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/WindowOffDiagonal.lean": {
+      "sha256": "d2e839aae608ff3e1f480d58f698489cf69212636dd0c605b79b4bbd1002b106",
+      "lines": 93,
+      "axiomPrints": 6
+    },
+    "Pilot/Paper2Full/WindowRate.lean": {
+      "sha256": "01cc980d01701122da7f41454ac8f7fc0e309838ea9dbd50e968470cd58ad243",
+      "lines": 52,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/WindowResample.lean": {
+      "sha256": "3b0167eb044dfc27c1fc180bbff719fd491eefe4e5d3afbe4dcb030a291fe835",
+      "lines": 66,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/WindowTilt.lean": {
+      "sha256": "2520122dc6b2d3d411cf0d179b2722978b957a77e19874f12b1184f54f4538d5",
+      "lines": 69,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper2Full/WindowWeight.lean": {
+      "sha256": "4a689489dbeef1b838f7f2e230e19b430011e75c04ab45a2ce03d8238927adf0",
+      "lines": 63,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper2Full/WordLimit.lean": {
+      "sha256": "36ac8261b193bf2be2c0341b272195a190eb77463d915852ddc91873ce66853f",
+      "lines": 583,
+      "axiomPrints": 42
+    },
+    "Pilot/Paper2Full/WordMixing.lean": {
+      "sha256": "d54d58aaf26843e4364e006e9316dce3c918de0135d66d3ef954ed94e1ba4abe",
+      "lines": 104,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper2Full/ZeroRange.lean": {
+      "sha256": "396113b3b81f7ffb77cdb7fa48a1d475f9a00c5400f10faf21137243564672a5",
+      "lines": 95,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper3/FPSCompare.lean": {
+      "sha256": "a844d7202645e0d5d726cd5810b88237c9d11409a99b85d5833ae37ac634f383",
+      "lines": 284,
+      "axiomPrints": 21
+    },
+    "Pilot/Paper3/GhostLower.lean": {
+      "sha256": "0429e9a10ca1d98ac6520f80061a60d9ae4604b869853a7b7d8171850a198e3a",
+      "lines": 484,
+      "axiomPrints": 27
+    },
+    "Pilot/Paper3Full/BallSlice.lean": {
+      "sha256": "041c3adad50af1b79d36042ad576e16aff0d33ae33e52d0f601e8f4213e6e5ac",
+      "lines": 310,
+      "axiomPrints": 23
+    },
+    "Pilot/Paper3Full/Construction.lean": {
+      "sha256": "3d8cd1116483c7242c6a91e3587af15e58a8718b6485dfa59dffa7aaa0b847b4",
+      "lines": 162,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper3Full/GhostOverlap.lean": {
+      "sha256": "2deaeca116d9820aa782cc4077eddc42d731fd4050b88161b1379114297a8d0a",
+      "lines": 389,
+      "axiomPrints": 38
+    },
+    "Pilot/Paper3Full/LowerConstants.lean": {
+      "sha256": "b975b71606d03dc1b59bbd74d33edfd7b421f9e07e711788eb9c54bd6aa20d29",
+      "lines": 114,
+      "axiomPrints": 10
+    },
+    "Pilot/Paper3Full/ModelOptimum.lean": {
+      "sha256": "fca0acb5a6f8b453f1b2ad3a4983f8cb2c37ca04148b90d43f17df985016e27c",
+      "lines": 329,
+      "axiomPrints": 30
+    },
+    "Pilot/Paper3Full/OverlapBudget.lean": {
+      "sha256": "e1be9d737f1c3df3eca7081e49ae38551300f8ff65826ff58c9be184dbd573d6",
+      "lines": 139,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper3Full/PoissonBits.lean": {
+      "sha256": "c416c302c7366524bc0bf2d91030c8999cc15f0277c2d51d19e46e4b83e672b8",
+      "lines": 61,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper3Full/PoissonBudget.lean": {
+      "sha256": "e54191fb8507792d03fb95255cc489834f7f3a13f2ea7b09184cd57be5a4e500",
+      "lines": 81,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper3Full/PoissonCode.lean": {
+      "sha256": "ae1b071921736cbb2354a1bce835c8d3fe85c199fe68a092043ed360468bde34",
+      "lines": 119,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper3Full/PoissonConditional.lean": {
+      "sha256": "43ae064ba44e533b07d9a67b28842bc73a11cfed8b7e12bd4020242b142ef5d7",
+      "lines": 85,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper3Full/PoissonCounting.lean": {
+      "sha256": "f56c59d0a0e3ac059fdac88242c3fcc13b5da6703859fae12f3cc9987652caa0",
+      "lines": 132,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper3Full/PoissonDeletion.lean": {
+      "sha256": "982e6f39eb4eba9ab9fbee4dfe902c3ad675f12729ae35a4ceafc8d36df0be2f",
+      "lines": 71,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper3Full/PoissonDiffuse.lean": {
+      "sha256": "d629385a18719e8b2902e946507254289742752f65e8183e397c0b95fa2c1d8b",
+      "lines": 134,
+      "axiomPrints": 11
+    },
+    "Pilot/Paper3Full/PoissonEdgeProduct.lean": {
+      "sha256": "bac943c242063433cd864909fe22cc0238b63a473a77ae326858b3fb36f840e4",
+      "lines": 174,
+      "axiomPrints": 16
+    },
+    "Pilot/Paper3Full/PoissonEdges.lean": {
+      "sha256": "54f17539b44032b850117eb7149f98f1f9c30e468eb012ad94e49e05b41dc8e4",
+      "lines": 176,
+      "axiomPrints": 15
+    },
+    "Pilot/Paper3Full/PoissonExponent.lean": {
+      "sha256": "b0a7ea26da0aa855b63d8c07945e02323360ded443fe032a039845536ff46168",
+      "lines": 85,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper3Full/PoissonFactorial.lean": {
+      "sha256": "236d930d12436fbea76bb27522d7a7fcee5546c61552b005d11e668d389d9633",
+      "lines": 81,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper3Full/PoissonFiniteTime.lean": {
+      "sha256": "e1d46a54f4b6053f39aefb14a365adc82348e6631de77b582dc3ad66c83257f5",
+      "lines": 158,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper3Full/PoissonFunctional.lean": {
+      "sha256": "20b3eb746999789196781b0d36e4bcadf1f86018ca29eac202aa16c8ee55834a",
+      "lines": 59,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper3Full/PoissonGlobal.lean": {
+      "sha256": "7b47a05113ef12cd756984ff55cefc909d362264ac9dfe54a6837f05063c1167",
+      "lines": 49,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper3Full/PoissonGlobalPair.lean": {
+      "sha256": "4e64c4bb0d73a7e48e2cbba5069ca7ae35e09cd49299dbaf9fdafd39a94d7710",
+      "lines": 96,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper3Full/PoissonHardCore.lean": {
+      "sha256": "bbfb07ef733290f9325c123432f8bb283d8469c759ad1b38b53d35ee062a8258",
+      "lines": 57,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper3Full/PoissonInfiniteTime.lean": {
+      "sha256": "6a835c99c564127f50575fbb87fe880fb6fb40201e21055493d133ff7af9fea7",
+      "lines": 109,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper3Full/PoissonInsertion.lean": {
+      "sha256": "1f918b2b38d8b0f0707840978d104bb4763e747b50d18ae08f76c3a415f603a4",
+      "lines": 129,
+      "axiomPrints": 17
+    },
+    "Pilot/Paper3Full/PoissonLocal.lean": {
+      "sha256": "fc9e7f85c66e96b1e1d5c1f78b05d0e944afe16d95c642fb50ea619e8e6fc104",
+      "lines": 105,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper3Full/PoissonMarkIntegral.lean": {
+      "sha256": "83381cb3d6277751e21f5a4544419b5dbd088879ae7650e7e76ab7e8b63a95e1",
+      "lines": 53,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper3Full/PoissonMarkLaw.lean": {
+      "sha256": "dc7108f4f5be761af6429ea282a842ac9d73742655da95886d6fb778d984c15c",
+      "lines": 52,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper3Full/PoissonMarked.lean": {
+      "sha256": "99fea7667015e7806a1796340eb76689c464412bcbd32039b8872dad678018d2",
+      "lines": 89,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper3Full/PoissonMarkedSum.lean": {
+      "sha256": "dca419922aafaf2d8bde85482705a80c42d70c793cbacceb33c8010fc4a723fc",
+      "lines": 89,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper3Full/PoissonMeasure.lean": {
+      "sha256": "9b0a7ebf7fe3e89cc114a000dd5689ecb66a16d88b491d8880ffa1b45923ae1f",
+      "lines": 90,
+      "axiomPrints": 8
+    },
+    "Pilot/Paper3Full/PoissonPair.lean": {
+      "sha256": "f4fc1998630c8a91333079da33fa68ff718790cab4f52fda5b8b0d9b76650e7c",
+      "lines": 83,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper3Full/PoissonPairDensity.lean": {
+      "sha256": "a414bdc8f22d392b3fa581a869386d1c3a8c25399af9f8858e4bcdc1f77cfb94",
+      "lines": 124,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper3Full/PoissonPartition.lean": {
+      "sha256": "ea6302751a0a0d2f2888d1edefd9f757b0ed6046b14896eeb7c2120fb1171392",
+      "lines": 112,
+      "axiomPrints": 19
+    },
+    "Pilot/Paper3Full/PoissonProduct.lean": {
+      "sha256": "35f803f63f3075f56f9568a1bdd33c4c978c7343e6021fbda8a6cb773d42aa86",
+      "lines": 91,
+      "axiomPrints": 7
+    },
+    "Pilot/Paper3Full/PoissonProjection.lean": {
+      "sha256": "75726a7cd6d25a1cdaab815be123aeae3678b204d66d89cf22f282fade3ba5a9",
+      "lines": 68,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper3Full/PoissonRefresh.lean": {
+      "sha256": "c7c5d9f66afa28a6f0e32ea988fe602800aa9453ef9642dca619dcaa71763c58",
+      "lines": 74,
+      "axiomPrints": 3
+    },
+    "Pilot/Paper3Full/PoissonRelabel.lean": {
+      "sha256": "9d200670e0cbc435f3a4c3390db41396b6a6b0fe993e0257f34216f1a550bf64",
+      "lines": 114,
+      "axiomPrints": 11
+    },
+    "Pilot/Paper3Full/PoissonRetention.lean": {
+      "sha256": "e81d80110b7ac2a57956db3cd4fb96bb43e0dadf641451012e2e1d1c1241e7dd",
+      "lines": 39,
+      "axiomPrints": 2
+    },
+    "Pilot/Paper3Full/PoissonSample.lean": {
+      "sha256": "5d187b3c66f76ceb8765c7ca7ae15ffc7a9467a4b225f809b35b733137f5b7db",
+      "lines": 77,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper3Full/PoissonSimple.lean": {
+      "sha256": "8f4c22ee40e2d29763fe74c8762f998920dc62a330b5c200e7493f4a36144dcd",
+      "lines": 137,
+      "axiomPrints": 14
+    },
+    "Pilot/Paper3Full/PoissonSlotSum.lean": {
+      "sha256": "3b2a3ba1776560e90870bae6ba3473d09c52d2c21c187b055d03fbfbf72a0f03",
+      "lines": 131,
+      "axiomPrints": 14
+    },
+    "Pilot/Paper3Full/PoissonSpatial.lean": {
+      "sha256": "5ba181ce2498d5c65cd960c09b74121b7f96eac1815f84c74c7a22e1fda9c72d",
+      "lines": 58,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper3Full/PoissonStep.lean": {
+      "sha256": "703f190f087223b72b123affce3b28c3dd2dc91405bb9427bf3e8d30dd4ee332",
+      "lines": 120,
+      "axiomPrints": 10
+    },
+    "Pilot/Paper3Full/PoissonSweep.lean": {
+      "sha256": "74b273d548918945686ddac206955b72317aaad1fed1fc3cf4767e8587a0fc4e",
+      "lines": 130,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper3Full/PoissonSymmetry.lean": {
+      "sha256": "c31b94c512ad2b31ead9281deb2271423ed7ecc1a1b6414d55fc0974e5c22733",
+      "lines": 77,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper3Full/PoissonTime.lean": {
+      "sha256": "5400265b8cdf3f997c435de96450f3abad16966a5bdac87432c69abd771f1e8a",
+      "lines": 172,
+      "axiomPrints": 21
+    },
+    "Pilot/Paper3Full/PoissonTransfer.lean": {
+      "sha256": "a999967266dc33202da9013dd88699668a122bb1ba4a3071ca8f46ae5552d801",
+      "lines": 85,
+      "axiomPrints": 5
+    },
+    "Pilot/Paper3Full/PoissonTransport.lean": {
+      "sha256": "46c5997aecf275c37896c6470ec05949a08c7dbce71ed9117664ecb90e319811",
+      "lines": 56,
+      "axiomPrints": 6
+    },
+    "Pilot/Paper3Full/PoissonVoid.lean": {
+      "sha256": "4e16a980b5bcd408f4cde785f67cb492bdc65f771e2d1e5eb4f5ecc930e42e56",
+      "lines": 146,
+      "axiomPrints": 9
+    },
+    "Pilot/Paper3Full/PoissonWeighted.lean": {
+      "sha256": "5d0fc004359b18a2abcfbdb4ff86bb04cd6dc139bfa64a207cf35853c7670e71",
+      "lines": 76,
+      "axiomPrints": 4
+    },
+    "Pilot/Paper3Full/PoissonWindow.lean": {
+      "sha256": "bdcd404dd236b9dd288b0d926ce9419ebe700d5ad9517bcaea789ff2cc9f78b6",
+      "lines": 168,
+      "axiomPrints": 12
+    }
+  }
+}

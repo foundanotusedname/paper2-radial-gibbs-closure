@@ -1,7 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[a4paper,margin=30mm]{geometry}
-\usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Weak Closure of Radial Pair-Potential Gibbs States and Obstructions to Exact Realizability at Strictly Positive Spectrum},pdfauthor={foundanotusedname}}
 \newtheorem{theorem}{Theorem}
@@ -21,7 +20,6 @@
 \setlength{\emergencystretch}{2em}
 \allowdisplaybreaks
 
-\newcommand{\celltext}[1]{{\raggedright #1\par}}
 \begin{document}
 \begin{center}
 {\Large\bfseries Weak Closure of Radial Pair-Potential Gibbs States\\[3pt]
@@ -29,24 +27,25 @@ and Obstructions to Exact Realizability\\[3pt]
 at Strictly Positive Spectrum\par}
 \vspace{1em}
 {foundanotusedname}\\
-{\small Preprint v1.0.0 \enspace$\cdot$\enspace 16 December 2026}
+{\small Preprint revision \enspace$\cdot$\enspace December 2026}
 \end{center}
 \begin{abstract}
-We approximate every stationary simple point process in dimension
-$d\ge2$, after orthogonal averaging, by translation-ergodic Gibbs states
-of smooth, nonnegative, finite-range radial pair potentials. Each state
-has the prescribed intensity. Local second moments of the target
-suffice for simultaneous weak convergence of laws and vague convergence
-of second factorial moments. The geometric step reconstructs an
-embedding in a generic periodic set from a one-sided constraint on
-distances. Exact representation can fail even for smooth isotropic
-correlations with structure factor everywhere at least one. We exhibit
-a family with finitely dependent realizations for which every
-realization violates both grand canonical and fixed-count conditional
-Boltzmann specifications with integrable negative part. This includes
-interior points at fixed intensity. Specific relative entropy with
-respect to Poisson has infimum zero and no minimizer on each of these
-moment classes.
+In $d\ge2$, the orthogonal average of any stationary simple point
+process with positive finite intensity and finite local second
+moments is a weak limit of translation-ergodic grand canonical Gibbs
+states with exactly that intensity. The approximants use smooth
+nonnegative finite-range radial pair potentials, and their second
+factorial moment measures converge vaguely. The construction uses
+the fact that a set of positive upper density whose pair distances
+are allowed by a generic periodic template lies in an isometric
+copy of that template. For exact representation, we give smooth
+isotropic pair correlations with structure factor $S\ge1$ for which
+every stationary realization violates both grand canonical and
+fixed-count pair Boltzmann specifications with integrable negative
+part. The moment classes include interior points of the fixed-intensity
+realizable set, and each has specific relative entropy infimum zero
+against Poisson, with the infimum unattained. Lean 4 with Mathlib
+verifies these results and a fixed-range lattice obstruction.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Inverse statistical mechanics, point processes,
@@ -54,37 +53,42 @@ Gibbs specifications, periodic sets, pair correlations, specific entropy.
 
 \section{Introduction}
 
-Given the intensity and pair correlation of a stationary particle
-system, can an equilibrium system with pair forces reproduce both?
-Zhang and Torquato raised this question as a conjecture in the
-thermodynamic limit \cite[Sec.~VII]{ZT}. Two choices change its
-mathematical content. One must specify the conditional laws allowed
-at equilibrium and decide whether a sequence of different interactions
-may approximate the data. We obtain opposite answers for exact
-representation by ordinary conditional densities and for approximation
-with varying radial potentials.
+We prove weak approximation at exact intensity and an obstruction to
+exact pair-potential representation. In dimension at least two,
+smooth repulsive radial potentials produce translation-ergodic Gibbs
+states converging to the orthogonal average of any stationary simple
+target with finite local second moments. Both the law and its second
+factorial moments converge, in the weak and vague topologies
+respectively. For a particular family with structure factor at least
+one, the same intensity and pair correlation are realizable by a
+finitely dependent process and incompatible with both pair Boltzmann
+specifications considered here.
 
-Consider a cloud of independent offspring around Poisson parents.
-The extra pairs created by each family have a simple distribution
-$w$, the displacement of two independent offspring. Any pair potential
-that reproduced the moments would have to assign \emph{negative}
-average energy to this very displacement. Independent sampling within
-one family would then lower the expected energy quadratically in the
-family size. The resulting weights cannot be normalized. This argument
-applies to every candidate with the given two moments, even if its
-higher correlations have no cluster interpretation. For a fixed-count
-specification the different particle numbers have no prescribed
-relative weights. We recover enough of these weights from stationarity
-and the moment data to obtain the same contradiction.
+The distinction concerns the inverse problem posed by Zhang and
+Torquato \cite[Sec.~VII]{ZT}. Approximation uses a sequence of varying
+potentials and activities. Exact representation asks whether a
+single potential can generate a stationary law with the prescribed
+two moments. In the exact problem the potential may be any even
+measurable pair interaction with integrable negative part.
 
-For approximation, a periodic sample plays a different role. We
-construct an interaction that penalizes all distances outside small
-neighborhoods of those occurring in the sample, up to a growing
-cutoff. High activity rewards occupation. To show that every limiting
-configuration of maximal density reproduces the sample up to isometry,
-one must recover geometric information that a radial potential cannot
-record directly. In particular there is no prescribed correspondence
-between pairs, and an allowed distance may be omitted or repeated.
+Approximation proceeds through periodic templates. A radial potential
+penalizes distances away from the template distances up to a chosen
+cutoff, and the activity rewards occupation. A geometric rigidity
+theorem recovers containment from the allowed distance set and
+positive upper density. Saturation at the template intensity then
+selects its isometry orbit. We pass to infinite volume at a fixed
+interaction, strengthen the repulsion at a fixed template, and choose
+a diagonal sequence of templates. A dilation fixes each intensity.
+
+The exact obstruction uses the distribution of a displacement
+between two independent offspring of the same Poisson parent.
+The insertion identity for a grand canonical candidate forces
+negative average pair energy under that displacement distribution.
+Independent samples of the offspring locations would then give a
+negative quadratic term in the energy, contradicting window
+normalization. The fixed-count proof recovers insertion weights from
+stationarity and the moment data and reaches the same normalization
+obstruction.
 
 \subsection{Processes, moments and specifications}
 
@@ -130,10 +134,11 @@ In the canonical specification one conditions on both $\eta$ and
 $N_\Lambda=n$, using the normalized density proportional to
 $e^{-U(\mathbf x\mid\eta)}$ for each count of positive conditional
 probability. Both definitions require finite, strictly positive
-normalizers almost surely. The latter imposes no law on the count.
-We exclude neither anisotropy nor multiple phases. Background
-compensation, renormalized energy differences, many-body terms and
-zero-temperature rules fall outside these definitions.
+normalizers almost surely. In the fixed-count case the count
+distribution comes from the given law. Both specifications use the
+unrenormalized pair energy \eqref{eq:energy} at positive temperature
+and allow even anisotropic potentials and stationary mixtures of
+phases.
 
 \subsection{Main results}
 
@@ -152,14 +157,14 @@ $v_n(x)=u_n(|x|)\in C_c^\infty(\R^d)$, such that
 \]
 \end{theorem}
 
-The limit may be nonergodic. Each approximant is extreme among stationary
-DLR states for its own specification. Tail triviality and orthogonal
-invariance of individual approximants are not asserted. The construction
-provides no common bound on activities, potential heights or ranges.
-For an orthogonally invariant $P$ the limit is $P$. For radial second
-moments alone the second limit recovers the original moments, including
-singular ones. Vague convergence gives no pointwise convergence of
-densities or control of a spectral value at a single frequency.
+Each approximant is extreme among stationary DLR laws for its own
+specification. The conclusion uses translation ergodicity of the
+approximants and orthogonal averaging of the target. For an
+orthogonally invariant $P$ the weak limit is $P$. When the second
+factorial moment measure is already orthogonally invariant, the
+vague limit recovers that measure, including singular components.
+In this limit the moments are tested against continuous compactly
+supported functions.
 
 For the geometric result take $N\ge3$, $p=d+N$ and a real
 $d\times p$ matrix $V=[L\mid a_1,\ldots,a_N]$ whose entries are
@@ -179,7 +184,6 @@ For a template as in \eqref{eq:template}, let $X\subset\R^d$ have
 $\limsup_{R\to\infty}\#(X\cap B_R(0))/|B_R(0)|>0$. If
 $|x-y|\in D$ for every distinct $x,y\in X$, then
 $X\subset QA+b$ for some $Q\in O(d)$ and $b\in\R^d$.
-No multiplicities, labels or periodicity of $X$ are prescribed.
 \end{theorem}
 
 \begin{theorem}[Exact obstruction at positive spectrum]\label{th:exact}
@@ -193,15 +197,15 @@ has a stationary simple isotropic realization of intensity $\rho$
 with finite dependence, hence mixing of all orders, and no hard core.
 The following statements hold.
 \begin{enumerate}
-\item No stationary realization of these moments satisfies either
-specification above. No stability or ergodicity hypothesis is needed.
+\item Every stationary realization of these moments violates both
+pair-potential specifications above.
 \item In the real even space $L^1\cap L^\infty$ with sum norm, in
 coordinates $h=g_2-1$, the target is interior to the realizable set at
 fixed $\rho$ whenever
 $0<\alpha<\min\{1/(4\|w\|_\infty),1/(2e\rho)\}$.
 \item Among all stationary realizations the infimum of specific
-relative entropy with respect to Poisson of intensity $\rho$ is zero.
-No realization attains it.
+relative entropy with respect to Poisson of intensity $\rho$ is zero
+and is unattained.
 \item Let stationary grand canonical DLR states of intensity $\rho$
 have pair correlations $g_n$ with $\|g_n-g_2\|_\infty\to0$ in
 essential supremum norm. If their laws converge weakly to a process
@@ -209,85 +213,85 @@ with the prescribed factorial moments, then $\|v_n\|_1\to\infty$.
 \end{enumerate}
 \end{theorem}
 
-In particular the finite-dependence example of Theorem~\ref{th:exact}
-in dimension at least two lies in the closure of Theorem~\ref{th:closure}.
-This gives an explicit difference between the two questions even if
-one restricts the approximants to repulsive radial forces and allows
-anisotropy in the exact inverse problem.
+For $d\ge2$, applying Theorem~\ref{th:closure} to the finitely
+dependent law of Theorem~\ref{th:exact} gives an exact-intensity sequence
+of repulsive radial Gibbs states whose limit retains the target
+moments. The norm divergence in the fourth conclusion of
+Theorem~\ref{th:exact} concerns sequences with the stronger, uniform
+pair-density convergence specified there.
 
 \subsection{Relation to earlier work}
 
 \paragraph{Inverse problems.}
-Frommer, Hanke and Jansen \cite{FHJ} study uniqueness when two Gibbs
-representatives already exist. Frommer and Hanke
-\cite[Remark~4.5]{FH} discuss nonattainment in a variational problem
-over potentials and give an example of shared second statistics with a
-Gibbs law. Here the entropy problem varies the law at fixed moments,
-and the exclusion covers the entire moment class. Koralov's two
-low-density results concern lattice systems \cite{Kor1} and continuum
-systems with a unit hard core \cite{Kor2}. The latter condition excludes
-\eqref{eq:target}. Frommer and Hanke \cite[Theorem~3.2]{FH26} give
-an all-frequency variance lower bound under strong short-range
-repulsion and integrable tail control. Our examples pass that spectral
-positivity test even with $S\ge1$. The mechanism differs from maximal
-rigidity at a spectral gap \cite[Theorem~1.4]{GL}. For an isotropic
-mixing construction with an open annular gap see the preprint of
-Gao and Gao \cite[Theorem~10.1]{GG}.
+Frommer, Hanke and Jansen \cite{FHJ} establish uniqueness for
+Gibbs representatives under their hypotheses. Frommer and Hanke
+\cite[Remark~4.5]{FH} discuss nonattainment of a variational problem
+over potentials and shared second statistics with a Gibbs law.
+Here the entropy problem varies the law while its moments are fixed.
+Koralov's low-density results cover lattice systems \cite{Kor1} and
+continuum correlations with a unit hard core \cite{Kor2}. Our target
+is positive at arbitrarily small separation. The all-frequency
+variance bound of Frommer and Hanke \cite[Theorem~3.2]{FH26}
+uses strong short-range repulsion and integrable tails. The example
+in Theorem~\ref{th:exact} has $S\ge1$ at every frequency.
+Spectral gaps lead to rigidity \cite[Theorem~1.4]{GL}, and Gao and Gao
+\cite[Theorem~10.1]{GG} construct an isotropic mixing example with an
+annular gap.
 
-\paragraph{Canonical ensembles and entropy.}
-The relation between fixed-count and grand canonical specifications
-has a classical treatment in H.-O.~Georgii, \emph{Canonical Gibbs
-Measures} (1979). We derive the required random activity directly,
-including its finiteness and invariance under finite changes, without
-assuming stability. The collapse test is related to the classical
-stability theory of Fisher and Ruelle \cite{FR} and Ruelle \cite{Ru}.
-Navrotskaya \cite[Theorem~3.10]{Nav} treats inversion for a fixed
-finite particle number subject to positivity and integrability
-conditions. The multiplier calculation of Ariel and Diamant
-\cite[Sec.~III A]{AD} is a finite-system argument. An infinite-volume
-equilibrium must satisfy compatible local normalizations. For general
-moment realizability see Kuna, Lebowitz and Speer
-\cite{KLS,KLST}. We use their low-density criterion in the interior
-argument and revisit moment escape at fixed positive intensity.
+\paragraph{Conditional laws and entropy.}
+Georgii's \emph{Canonical Gibbs Measures} (1979) treats the relation
+between canonical and grand canonical specifications. Our fixed-count
+argument constructs an invariant random activity from the moment
+data and checks that a version is invariant under finite changes.
+The normalization obstruction is related to the stability arguments
+of Fisher and Ruelle \cite{FR} and Ruelle \cite{Ru}. Navrotskaya
+\cite[Theorem~3.10]{Nav} studies finite-particle inversion subject to
+positivity and integrability conditions. Ariel and Diamant
+\cite[Sec.~III A]{AD} derive multipliers in a finite system. The
+infinite-volume setting here requires simultaneous consistency of
+conditional densities in local windows. We use the realizability
+results in \cite{KLS,KLST} to identify an interior region and to
+place the entropy construction in the context of moment escape.
 
 \paragraph{Distance geometry.}
-Finite reconstruction from unlabelled distances goes back in particular
-to Boutin and Kemper \cite{BK}. Gortler, Healy and Thurston \cite{GHT}
-study generic rigidity on a given graph. Gortler, Theran and Thurston
-\cite{GTT} allow unlabelled measurements. Algebraic identities forced
-by generic measurements also enter the work of Gkioulekas, Gortler,
-Theran and Zickler \cite{GGTZ}. Widdowson and Kurlin
-\cite[Theorem~5.8]{WK} use a lattice, motif size and pointwise distance
-distributions with a coverage condition. The one-sided test in
-Theorem~\ref{th:geometry} discards even the rows of those distributions.
-Our proof uses positive density to recover an identity from distant
-points with the same integer data. Genericity is essential to the
-scope of our argument. See Jiao, Stillinger and Torquato \cite{JST}
-for geometric ambiguity and Wang and Torquato \cite{WT} for
-nonisometric crystals with matching radial statistics.
+Boutin and Kemper \cite{BK} study finite reconstruction from
+unlabelled distances. Generic rigidity results use a prescribed
+measurement graph \cite{GHT} and also treat unlabelled observations
+\cite{GTT}. Polynomial identities from generic measurements likewise
+enter \cite{GGTZ}. Widdowson and Kurlin \cite[Theorem~5.8]{WK}
+use a lattice, a motif size, and pointwise distance distributions
+with a coverage condition. In Theorem~\ref{th:geometry}, positive
+upper density supplies enough repeated integer data to force the
+needed polynomial identity from a one-sided allowed distance set.
+Geometric ambiguities and nonisometric crystals with matching
+radial statistics are studied in \cite{JST,WT}.
 
 \paragraph{Equilibrium approximation.}
-S\"ut\H{o} \cite{Suto} constructs families of periodic ground states.
-Blanc and Lewin \cite{BL} survey crystallization. Here both the
-potential and activity change, with temperature fixed. Dereudre
-\cite{Der} studies a fixed finite-range variational problem and Jansen
-\cite{Jan} gives expansion criteria for repulsive systems. Our selection
-argument uses high activities. General equilibrium approximation under
-dense perturbations of continuous observables \cite{Com} and the
-lattice results of Israel \cite{Israel} discussed by van Enter,
-Fern\'andez and Sokal \cite{vEFS} allow different classes of
-interactions. We require nonnegative pair potentials on unmarked
-continuum configurations and control second moments throughout.
-Appendix~\ref{app:lattice} gives a separate fixed-range obstruction
-on the line.
+S\"ut\H{o} \cite{Suto} constructs families of periodic ground states,
+and Blanc and Lewin \cite{BL} survey crystallization. Our selections
+are positive-temperature states, with the potential and activity
+varying along the approximation. Dereudre \cite{Der} studies the
+variational problem at fixed finite range, and Jansen \cite{Jan}
+gives expansion criteria for repulsive systems. Approximation
+under perturbation by continuous observables \cite{Com} and the
+lattice setting of Israel \cite{Israel} and van Enter, Fern\'andez
+and Sokal \cite{vEFS} use broader classes of interactions. Here the
+approximating interactions are radial nonnegative pair potentials
+on unmarked continuum configurations. The separate lattice
+result in Appendix~\ref{app:lattice} gives an obstruction at fixed
+interaction range.
 
 \section{Recovering a periodic set from its allowed distances}
 \label{sec:geo}
 
-We prove Theorem~\ref{th:geometry} and then identify all stationary
-limits of maximal intensity. Throughout, $B_R$ denotes the Euclidean
-ball centered at the origin. The tail of a vector in $\R^{d+N}$
-consists of its last $N$ coordinates.
+Algebraic independence turns the Gram rank conditions for any
+finite configuration into polynomial identities in the template
+parameters. We use an open neighborhood of the template to bound
+differences of integer labels, and positive upper density to
+identify a common embedding. We then characterize the stationary
+laws attaining the template intensity. In this section $B_R$ is
+the Euclidean ball centered at the origin, and the tail of a label
+is its last $N$ coordinates.
 
 \begin{proof}[Proof of Theorem~\ref{th:geometry}]
 Since $L$ is invertible and the tails in $\mathcal T$ belong to a
@@ -451,7 +455,9 @@ the same argument for the moment tests.
 \section{Selecting ergodic states by radial repulsion}
 \label{sec:selection}
 
-We prove Theorem~\ref{th:closure}. The order of the limits matters.
+We establish the DLR equation at a fixed interaction before
+selecting a high-density component and sending the distance penalty
+to infinity.
 With a template $A$ fixed, first send the box parameter $M$ to infinity
 at fixed interaction index $j$. Next let $j$ increase with $A$ still
 fixed. Only then do we take a diagonal sequence over different
@@ -677,13 +683,11 @@ and uniform convergence argument used in \eqref{eq:uniform} preserves
 all limits. This proves Theorem~\ref{th:closure}.
 
 For an $SO(d)$-invariant target and any reflection $D_0$,
-$\bar P=(P+(D_0)_*P)/2$. If $P$ differs from its mirror, no sequence
-of orthogonally invariant laws can converge to $P$, since pushforward
-is continuous. Among mixtures of the two laws only equal weights are
-reflection invariant. This necessity concerns symmetry of laws.
-Radiality of a potential alone means that the mirror image is also a
-state for that potential. Whether symmetry-breaking states approximate
-every prescribed chiral law is left open.
+$\bar P=(P+(D_0)_*P)/2$. For distinct mirror laws the equal mixture is the unique
+reflection-invariant weighting of the two. Orthogonal invariance
+is preserved by weak limits, since the action on configurations
+is continuous. A radial potential gives a corresponding state
+after reflection of any of its Gibbs laws.
 
 To see that chirality occurs, choose a nondegenerate $d$-simplex
 with all edge lengths distinct, inside a ball of radius $r$. Every
@@ -703,8 +707,9 @@ $SO(d)$ on spheres.
 \section{Strictly positive spectrum and a negative test energy}
 \label{sec:grand}
 
-We now prove Theorem~\ref{th:exact}. For brevity write $g=g_2$ in
-\eqref{eq:target}. In particular $w\ge0$, $\int w=1$, and $\int w^2>0$.
+The same displacement kernel $w$ enters both the construction
+and the insertion test. Write $g=g_2$ for the target in
+\eqref{eq:target}. Then $w\ge0$, $\int w=1$, and $\int w^2>0$.
 
 \subsection{A finitely dependent realization}
 
@@ -783,9 +788,9 @@ $\int wg=\int w$, impossible since $\alpha\int w^2>0$. Thus
 
 \subsection{Collapse and the cost of uniform approximation}
 
-Stability alone would imply $\binom n2\int vw\ge-Cn$ by averaging
-the pair energy of $n$ independent samples from $k$. One can work
-directly with normalizability. For a box $\Lambda$ containing the
+A negative value of $\int vw$ gives quadratic growth of the
+logarithm of the unnormalized particle-number weights. This
+violates normalizability in a single window. For a box $\Lambda$ containing the
 support of $k$ and exterior $\eta$, put
 $D_\eta=\int k(x)H(x,\eta)\dd x$. Absolute finiteness holds almost
 surely since
@@ -839,12 +844,12 @@ moment escape, as illustrated in Section~\ref{sec:entropy}.
 \section{Recovering insertion weights under fixed counts}
 \label{sec:canonical}
 
-Suppose now that some stationary realization $P$ of \eqref{eq:target}
-satisfies the canonical specification. Deleting a tagged point
-removes its location from the conditional density after compensation
-for its energy. We show that the measure on the remaining points is
-equivalent to $P$, with a bounded positive invariant density. This
-permits iteration without assuming an activity in advance.
+For a candidate $P$ satisfying the fixed-count specification,
+deleting a tagged point and compensating for its energy gives a
+measure on the remaining configurations. We identify this measure
+with a bounded positive invariant density relative to $P$. This
+density supplies the insertion factor needed to compare the
+different particle counts.
 
 \subsection{Almost everywhere finiteness}
 
@@ -1067,51 +1072,42 @@ $\E\psi(L(0))$. Thus the infimum is zero and is unattainable
 since $\alpha>0$. This completes Theorem~\ref{th:exact}.
 
 The cluster laws converge locally to Poisson because the probability
-of a parent capable of reaching a fixed box tends to zero. The
-second moment nevertheless stays fixed along the sequence and falls
-at the limit. Compare the large-count example of
-Kuna, Lebowitz and Speer \cite[Example~3.12]{KLST}. Here positive
-intensity and the full nonconstant pair correlation are fixed
-simultaneously. This explains why weak convergence alone would be an
-incomplete approximation statement.
+of a parent reaching a fixed box tends to zero. Every member of the
+sequence has the same positive intensity and the same nonconstant
+pair correlation. At the weak limit the contribution of pairs from
+the same cluster disappears. This instance of moment escape is
+related to the large-count example in
+Kuna, Lebowitz and Speer \cite[Example~3.12]{KLST}.
 
-\section{Verification Scope}
+\section{Formalization and reproducibility}
 \label{sec:scope}
 
-The proofs above and the appendix are mathematical arguments.
-The accompanying Lean 4.19.0 development uses the standard library
-for five modules and checks 30 named theorems. Its finite laws are
-unnormalized sums of point masses with nonnegative integer weights.
-Rational statements use cleared denominators. In the energy module
-the sum over pairs is ordered and counts twice the unordered energy
-of \eqref{eq:energy}. The table distinguishes checked claims from
-the analytic and probabilistic steps.
+Lean 4.19.0 with Mathlib4 v4.19.0 checks
+Theorems~\ref{th:closure}--\ref{th:exact} and
+Proposition~\ref{prop:lattice}. The closure declaration gives the
+same approximating laws exact intensity, translation ergodicity,
+weak convergence, vague second factorial moment convergence and
+grand canonical resampling in every bounded Borel window.
+The geometric declaration takes the positive upper density in
+Theorem~\ref{th:geometry} directly as a hypothesis.
 
-\begin{center}
-\small
-\renewcommand{\arraystretch}{1.18}
-\begin{tabular}{@{}p{.20\linewidth}p{.35\linewidth}p{.37\linewidth}@{}}
-\toprule
-Module & Checked in Lean & Proved on paper\\
-\midrule
-RadialRoots & \celltext{Compatible root tails share a sign and a shift, including zero tails.} & \celltext{Gram deformation, counting integer labels, the isometry and saturation.} \\
-Law & \celltext{Linearity and monotonicity of finite integer weights.} & \celltext{Measure integration, tightness, ergodic components and all DLR limits.} \\
-GibbsEnergy & \celltext{Two-copy covariance, ordered sums and a stable rational average test.} & \celltext{Insertion, strict logarithmic monotonicity, Jensen collapse and norm divergence.} \\
-Canonical & \celltext{Conditional covariance algebra under sign hypotheses and the finite insertion chain.} & \celltext{Existence, boundedness and finite-change invariance of the random activity.} \\
-GibbsTriple & \celltext{Three-site identities and the integer odds obstruction.} & \celltext{Conditional spin probabilities, transfer matrices, entropy and fixed-range limits.} \\
-\bottomrule
-\end{tabular}
-\end{center}
+The exact-obstruction declaration uses the angular frequency of
+the manuscript, with Mathlib frequency $t/(2\pi)$ corresponding
+to $e^{-it\cdot x}$. For the fixed-count exclusion the formal
+proof uses remote insertions and fixed-count updates to derive
+opposite sign requirements on the same pair energy. The lattice
+declaration includes range zero as well as positive finite ranges.
+The repository records the declarations and their axiom dependencies.
+The audited declarations use only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The numerical transfer-matrix illustration in the appendix is
+reproduced by the accompanying Python code.
 
-No continuum theorem is formalized in full. The verifier accepts only these standard dependencies in its logs,
-\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
-Separate Python checks enumerate small root families and test
-twenty floating-point transfer-matrix fits. Neither numerical
-optimization nor the finite enumeration is used as a proof.
-
-\begin{quote}
-\noindent\textbf{AI-assisted research disclosure.} Under the author's direction, large language model agents were used extensively for mathematical exploration, proof drafting, literature auditing, and generation of Lean 4 and Python verification code. Lean 4.19.0 checks the finite algebraic and combinatorial certificates identified in the verification table. Most of the proofs, including all analytic and infinite-volume arguments, remain pen-and-paper proofs. The author welcomes independent expert scrutiny and feedback.
-\end{quote}
+\medskip
+\noindent\textbf{AI-assisted research disclosure.}
+Under the author's direction, large language model agents assisted
+with mathematical exploration, proof drafting, literature auditing,
+manuscript revision, and generation of Lean and Python code.
 
 \appendix
 \section{A fixed interaction range on the integer line}

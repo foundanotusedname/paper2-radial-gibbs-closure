@@ -1,28 +1,27 @@
 # Weak Closure of Radial Pair-Potential Gibbs States and Obstructions to Exact Realizability at Strictly Positive Spectrum
 
-**Preprint and reproducibility package · v1.0.0 · 16 December 2026**
+**Preprint revision · December 2026**
 
-[Read the PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Bibliography](paper/refs.bib) · [Lean dependencies](lean/logs/axioms.txt) · [Experiment log](scripts/verify.log)
+[Read the PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Bibliography](paper/refs.bib) · [Formal proofs](formalization/README.md)
 
-Every stationary simple point process with finite local second moments in dimension at least two can be approximated after orthogonal averaging by translation-ergodic, positive-temperature Gibbs states of smooth, finite-range radial repulsions. Exact representation can still fail. A smooth family with structure factor at least one excludes both ordinary grand canonical and fixed-count pair Boltzmann specifications.
+In dimension at least two, every stationary simple point process of positive finite intensity and finite local second moments has an orthogonal average that is a weak limit of translation-ergodic Gibbs states with exactly that intensity. Smooth nonnegative radial pair potentials suffice, and the second factorial moments converge vaguely. There are also smooth moment classes with structure factor at least one in which every stationary law violates both the grand canonical and fixed-count pair Boltzmann specifications.
 
 ## Results
 
-| Result | Statement and scope |
+| Result | Statement |
 | --- | --- |
-| Theorem 1 | Exact intensity at every step, weak convergence to the orthogonally averaged law and vague convergence of second factorial moments. The potentials and activities vary. Translation ergodicity gives extremality within stationary Gibbs states. Tail triviality and individual rotational invariance remain open here. |
-| Theorem 2 | For algebraically independent periodic templates, positive upper density and membership of every distance in the allowed set force containment in a single isometric image. |
-| Theorem 3 | For any positive intensity and coefficient, the correlation $1+\alpha k*\widetilde{k}$ with smooth compactly supported radial probability density $k$ has a finitely dependent realization. Every stationary realization fails both pair specifications with integrable negative part. Small coefficients yield interior points. Specific relative entropy against Poisson has unattained infimum zero. |
-| Theorem 3, part 4 | Potential norms diverge under same-intensity grand canonical approximation with essentially uniform convergence of pair densities and weak convergence to a law retaining the target factorial moments. Theorem 1 imposes weaker convergence on the densities. |
-| Appendix A | On the integer line, no fixed interaction range approximates the mean-zero dimer correlations at any positive attenuation, even if couplings diverge. The endpoint construction is due to Kuna, Lebowitz and Speer (2007), Appendix A, Eq. (A.7). |
+| Theorem 1 | Exact intensity at every step, weak convergence of laws after averaging the target over $O(d)$, and vague convergence of second factorial moment measures. Each approximant is translation ergodic for its own potential and activity. |
+| Theorem 2 | For an algebraically independent periodic template, positive upper density and membership of every pair distance in the allowed set force containment in a single isometric image. |
+| Theorem 3 | The correlation $1+\alpha k*\widetilde{k}$ has a finitely dependent realization for positive intensity and $\alpha>0$. Both pair specifications with integrable negative part are excluded throughout this moment class. Small $\alpha$ gives interior points at fixed intensity. The infimum of specific relative entropy against Poisson is zero and is unattained. Potential norms diverge for same-intensity grand canonical approximants whose pair densities converge in essential supremum and whose weak limit has the target moments. |
+| Appendix proposition | Every fixed finite interaction range, including zero, excludes approximation of the mean-zero dimer correlations with positive attenuation. Couplings may diverge along the sequence, and exclusions are allowed. |
 
-The order of limits in Theorem 1 is essential. At fixed template and interaction, pass to infinite volume. Then strengthen the repulsion at fixed template, select along the template sequence, and correct intensity by dilation. For a chiral rotation-invariant target the full orthogonal average gives equal weights to the target and its mirror. Radiality of the potential alone does not impose this symmetry on individual states.
+## Formal proofs
 
-> **AI-assisted research disclosure.** Under the author's direction, large language model agents were used extensively for mathematical exploration, proof drafting, literature auditing, and generation of Lean 4 and Python verification code. Lean 4.19.0 checks the finite algebraic and combinatorial certificates identified in the verification table. Most of the proofs, including all analytic and infinite-volume arguments, remain pen-and-paper proofs. The author welcomes independent expert scrutiny and feedback.
+The [Lean 4.19.0 / Mathlib4 v4.19.0 project](formalization/README.md) contains the declarations for all three theorems and the fixed-range proposition, with their transitive source dependencies. The proof index gives the exact-intensity resampling, positive upper density and angular-frequency entry points.
 
-## Reproduce the checks
+## Reproduce the finite checks
 
-Use Python 3.12 and Lean 4.19.0 with its bundled Lake. The project has no external Lean dependencies. Run commands from the directory containing this README. The pinned numerical environment was tested on Windows with Python 3.12.8.
+Use Python 3.12 and Lean 4.19.0 with its bundled Lake. These finite checks use Lean's bundled libraries. Run commands from the directory containing this README. The pinned numerical environment was tested on Windows with Python 3.12.8.
 
 ```powershell
 py -X utf8 -m pip install -r scripts/requirements.txt
@@ -37,20 +36,11 @@ py -X utf8 -B verify.py --bin ".\lean-4.19.0-windows\bin"
 
 On Unix use `python3` in place of `py`. For separate checks, run `py -X utf8 -B lean/verify.py` (also accepts `--bin`) or `py -X utf8 -B scripts/verify.py`. Each verifier regenerates its corresponding log. The Lean verifier builds in a fresh working directory inside `lean/` and removes it on exit. The Python runner enables assertions, checks the two experiment exit codes and halts on failure.
 
-| Component | Reproduced automatically | Mathematical argument |
-| --- | --- | --- |
-| RadialRoots | Root difference compatibility and a common sign and shift | Deformation of Gram matrices, integer counting, geometric embedding, saturation |
-| Law | Finite nonnegative integer weights | Integration, tightness, infinite-volume DLR, choice of ergodic states |
-| GibbsEnergy | Two-copy covariance and stable rational pair averages | Insertion identity, strict sign, Jensen bound and potential divergence |
-| Canonical | Conditional covariance algebra and insertion-chain decomposition | Measure factorization, random activity, finite modifications, normalization |
-| GibbsTriple | Three-site polynomial identities and odds bound | Spin conditioning, entropy rates and the fixed-range obstruction |
-| Python | Root sets for motif sizes 3 through 5, twenty transfer-matrix fits for ranges 2 through 6 | Numerical examples play no role in the proofs |
-
-The five Lean modules contain 30 named theorems. Only `propext`, `Classical.choice` and `Quot.sound` are permitted in printed axiom dependencies. The analytic arguments, including the interior and entropy claims, are proved on paper. The numerical log uses unitless spin couplings. Its tail column reports the largest absolute correlation from lag R+1 through 64. Susceptibility uses the full matrix resolvent. Floating-point values may vary slightly with the linear algebra library.
+The [finite Lean log](lean/logs/axioms.txt) reports axiom dependencies for the 30 finite certificates. The [numerical log](scripts/verify.log) records the root-set enumeration and transfer-matrix fits. Its tail column gives the largest absolute correlation from lag $R+1$ through 64, and susceptibility uses the full matrix resolvent.
 
 ## Build the preprint
 
-The included PDF was built using Tectonic 0.17.0 and its BibTeX pass. The local bibliography style is part of the package. With Tectonic installed, run `tectonic --untrusted paper/main.tex`. A first run may fetch standard TeX resources. Alternatively, in `paper/` run the commands below or upload the contents of that directory to Overleaf with `main.tex` as the main file.
+The included PDF was built using Tectonic 0.17.0 and its BibTeX pass. The local bibliography style is part of the package. With Tectonic installed, run `tectonic --untrusted main.tex` from `paper/`. A first run may fetch standard TeX resources. Alternatively, in `paper/` run the commands below or upload the contents of that directory to Overleaf with `main.tex` as the main file.
 
 ```text
 pdflatex -halt-on-error main.tex
@@ -60,6 +50,8 @@ pdflatex -halt-on-error main.tex
 ```
 
 ## Citation and licenses
+
+The citation file and tag below identify the prior v1.0.0 release. Cite the repository and the revision commit when referring to this draft.
 
 > foundanotusedname (2026). *Weak Closure of Radial Pair-Potential Gibbs States and Obstructions to Exact Realizability at Strictly Positive Spectrum*. Preprint and reproducibility package, [v1.0.0](https://github.com/foundanotusedname/paper2-radial-gibbs-closure/releases/tag/v1.0.0). [GitHub repository](https://github.com/foundanotusedname/paper2-radial-gibbs-closure).
 
